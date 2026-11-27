@@ -1,0 +1,10 @@
+:root {
+  --color-paper: oklch(96.5% 0.018 76); --color-soft: oklch(90% 0.035 67); --color-ink: oklch(17% 0.02 62);
+  --color-coral: oklch(70% 0.19 32); --color-lime: oklch(85% 0.18 122); --color-blue: oklch(42% 0.17 260);
+  --color-rule: oklch(72% 0.025 66); --color-muted-light: oklch(75% 0.018 70); --color-muted-dark: oklch(34% 0.015 62); --color-focus: oklch(53% 0.22 260);
+  --font-body: 'Avenir Next', Avenir, 'Helvetica Neue', Arial, sans-serif; --font-display: 'Bodoni 72', Didot, Georgia, serif;
+  --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 5rem; --space-3xl: 8rem;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem); --text-xs: 0.78rem; --text-sm: 0.92rem; --text-body: 1rem; --text-lg: 1.5rem; --text-xl: clamp(1.8rem, 3vw, 3rem); --text-2xl: clamp(2.5rem, 5vw, 5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms; --dur-slow: 500ms; --rule-thin: 1px; --rule-thick: 3px; --radius-pill: 999px;
+}
