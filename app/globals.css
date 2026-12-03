@@ -1,4 +1,4 @@
-/* AI Design Skills · minimal conversion portfolio · Geist · compact floating nav · ASCII portrait */
+/* AI Design Skills · minimal conversion portfolio · Geist · compact floating nav · live ASCII artwork */
 @import 'tailwindcss';
 
 :root {
@@ -87,11 +87,24 @@ main { position: relative; }
 .text-link:hover { background: var(--surface); color: var(--ink); }
 .proof-line { color: var(--faint); margin: var(--spacing-300) 0 0; max-width: 34rem; }
 
-.ascii-portrait { aspect-ratio: 1; background: var(--base); border: 1px solid var(--line); border-radius: 1rem; margin: 0; overflow: hidden; position: relative; }
-.ascii-portrait::after { border: 1px solid rgba(206,245,73,.32); border-radius: .5rem; content: ''; inset: var(--spacing-75); pointer-events: none; position: absolute; }
-.ascii-portrait pre { align-items: center; color: var(--accent); display: flex; font-family: var(--font-geist-mono), monospace; font-size: clamp(.4rem, .78vw, .72rem); inset: var(--spacing-200); justify-content: center; letter-spacing: 0; line-height: 1.16; margin: 0; opacity: 1; overflow: hidden; position: absolute; text-shadow: 0 0 18px rgba(206,245,73,.18); transition: color 300ms var(--curve), transform 500ms var(--curve); white-space: pre; z-index: 2; }
-.ascii-portrait:hover pre { color: var(--highlight); transform: scale(1.015); }
-.ascii-portrait figcaption { background: var(--base); bottom: var(--spacing-200); color: var(--muted); left: var(--spacing-200); padding: var(--spacing-50) var(--spacing-75); position: absolute; z-index: 3; }
+.profile-portrait { aspect-ratio: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 1.5rem 5rem rgba(0,0,0,.45); margin: 0; overflow: hidden; position: relative; }
+.profile-portrait::after { background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.78)); content: ''; inset: 0; pointer-events: none; position: absolute; }
+.profile-portrait img { height: 100%; object-fit: cover; transition: transform 700ms var(--curve); width: 100%; }
+.profile-portrait:hover img { transform: scale(1.025); }
+.profile-portrait figcaption { bottom: var(--spacing-200); color: var(--ink); left: var(--spacing-200); position: absolute; z-index: 2; }
+.portrait-status { align-items: center; backdrop-filter: blur(12px); background: rgba(0,0,0,.58); border: 1px solid rgba(255,255,255,.12); border-radius: 9999px; color: var(--ink); display: flex; gap: var(--spacing-75); padding: var(--spacing-75) var(--spacing-100); position: absolute; right: var(--spacing-200); top: var(--spacing-200); z-index: 2; }
+.portrait-status span { background: var(--accent); border-radius: 9999px; box-shadow: 0 0 0 4px rgba(206,245,73,.15); height: .5rem; width: .5rem; }
+
+.ascii-interlude { align-items: center; background: var(--surface); display: grid; gap: var(--spacing-700); grid-template-columns: minmax(16rem,.65fr) minmax(0,1.35fr); padding: var(--spacing-800) max(1.5rem, calc((100vw - 76rem) / 2)); }
+.ascii-interlude-copy h2, .ascii-interlude-copy p { margin: 0; }
+.ascii-interlude-copy .body-3 { color: var(--muted); margin-top: var(--spacing-200); max-width: 30rem; }
+.ascii-magic { background: #080808; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 1rem 4rem rgba(0,0,0,.28); margin: 0; min-width: 0; overflow: hidden; }
+.ascii-magic-header { align-items: center; border-bottom: 1px solid var(--line); color: var(--muted); display: flex; font-family: var(--font-geist-mono), monospace; font-size: .75rem; justify-content: space-between; padding: var(--spacing-100); }
+.ascii-magic-header span:last-child { color: var(--faint); letter-spacing: .35em; }
+.ascii-magic-stage { align-items: center; display: flex; min-height: 13.75rem; overflow: hidden; padding: var(--spacing-300); }
+.ascii-magic-stage pre { color: var(--accent); font-family: var(--font-geist-mono), monospace; font-size: clamp(.34rem,.62vw,.56rem); line-height: 1.25; margin: 0; }
+.ascii-magic-stage canvas { height: auto !important; max-width: 100%; width: 100% !important; }
+.ascii-magic figcaption { border-top: 1px solid var(--line); color: var(--faint); font-size: .75rem; line-height: 1rem; padding: var(--spacing-100); }
 
 .project-section, .skills-section, .journey-section { margin: 0 auto; padding: var(--spacing-900) 0; width: var(--page); }
 .section-header { max-width: 42.5rem; }
@@ -165,7 +178,8 @@ footer a:hover { color: var(--ink); }
   .menu-button { display: flex; }
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: var(--spacing-900); }
   .hero-copy { padding-top: var(--spacing-700); }
-  .ascii-portrait { justify-self: center; max-width: 36rem; width: 100%; }
+  .profile-portrait { justify-self: center; max-width: 36rem; width: 100%; }
+  .ascii-interlude { grid-template-columns: 1fr; }
   .contact-section { grid-template-columns: 1fr; }
 }
 
@@ -178,7 +192,9 @@ footer a:hover { color: var(--ink); }
   .hero-copy { padding-top: var(--spacing-500); }
   .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-actions a { width: 100%; }
-  .ascii-portrait pre { font-size: clamp(.38rem, 1.34vw, .68rem); }
+  .ascii-interlude { padding: var(--spacing-700) var(--spacing-200); }
+  .ascii-magic-stage { min-height: 10rem; padding: var(--spacing-200); }
+  .ascii-magic-stage pre { font-size: clamp(.24rem,.96vw,.42rem); }
   .project-section, .skills-section, .journey-section { padding: var(--spacing-800) 0; }
   .project { grid-template-columns: 2rem minmax(0, 1fr); }
   .project-link { grid-column: 2; justify-self: start; }

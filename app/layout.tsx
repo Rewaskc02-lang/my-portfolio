@@ -15,10 +15,10 @@ export const metadata: Metadata = {
     description: 'Secure backends, applied AI systems, and open source software.',
     url: '/',
     siteName: 'Rewas Khatri',
-    images: [{ url: '/rewas-ascii.png', width: 1024, height: 1024, alt: 'ASCII portrait of Rewas Khatri' }],
+    images: [{ url: '/rewas-professional.png', width: 1254, height: 1254, alt: 'Professional portrait of Rewas Khatri' }],
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Rewas Khatri | Software Engineer', description: 'Secure backends, applied AI systems, and open source software.', images: ['/rewas-ascii.png'] },
+  twitter: { card: 'summary_large_image', title: 'Rewas Khatri | Software Engineer', description: 'Secure backends, applied AI systems, and open source software.', images: ['/rewas-professional.png'] },
   icons: { icon: '/favicon.svg' },
 };
 

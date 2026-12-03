@@ -1,7 +1,7 @@
 import Image from 'next/image';
+import { AsciiMagicArt } from './components/AsciiMagicArt';
 import { Navigation } from './components/Navigation';
 import { RevealText } from './components/RevealText';
-import { profileAscii } from './profileAscii';
 
 const projects = [
   {
@@ -83,10 +83,27 @@ export default function Home() {
             <p className="proof-line caption-2">8 upstream pull requests across 5 open source organisations · 200+ DSA problems solved</p>
           </div>
 
-          <figure className="ascii-portrait" data-reveal>
-            <pre role="img" aria-label="ASCII portrait of Rewas Khatri">{profileAscii}</pre>
-            <figcaption className="caption-3">Original photo translated directly into ASCII · no face generation</figcaption>
+          <figure className="profile-portrait" data-reveal>
+            <Image
+              src="/rewas-professional.png"
+              alt="Professional portrait of Rewas Khatri"
+              width={1254}
+              height={1254}
+              loading="eager"
+              sizes="(max-width: 896px) 100vw, 42vw"
+            />
+            <div className="portrait-status caption-3"><span /> Available for meaningful work</div>
+            <figcaption className="caption-3">Software engineer · AI &amp; backend systems</figcaption>
           </figure>
+        </section>
+
+        <section className="ascii-interlude" aria-label="Animated development artwork">
+          <div className="ascii-interlude-copy" data-reveal>
+            <p className="eyebrow caption-1">How the work grows</p>
+            <h2 className="heading-3">Small commits. Clear branches. Better systems.</h2>
+            <p className="body-3">A live commit graph drawn one character at a time—because the process matters as much as the polished result.</p>
+          </div>
+          <AsciiMagicArt />
         </section>
 
         <section className="project-section" id="work">
@@ -115,7 +132,7 @@ export default function Home() {
 
         <section className="statement-section" aria-label="Engineering philosophy">
           <div className="avatar-note" data-reveal>
-            <Image src="/rewas-ascii.png" alt="ASCII avatar of Rewas Khatri" width={1024} height={1024} />
+            <Image src="/rewas-professional.png" alt="Portrait of Rewas Khatri" width={1254} height={1254} />
             <div><span className="title-2">Rewas Khatri</span><span className="caption-2">Learning in public. Building with intent.</span></div>
           </div>
           <RevealText text="Good software is not the longest feature list. It is the smallest set of decisions that keeps working under pressure." />
