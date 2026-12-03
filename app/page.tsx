@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { AsciiMagicArt } from './components/AsciiMagicArt';
 import { Navigation } from './components/Navigation';
 import { RevealText } from './components/RevealText';
+import { profileAscii } from './profileAscii';
 
 const projects = [
   {
@@ -74,7 +75,7 @@ export default function Home() {
         <section className="hero" id="top">
           <div className="hero-copy" data-reveal>
             <p className="eyebrow caption-1"><span /> Software engineering student · Ghaziabad, India</p>
-            <h1 className="heading-1">I build systems that stay useful when the demo ends.</h1>
+            <h1 className="heading-1">Systems that hold up after demos.</h1>
             <p className="hero-lede body-2">I&apos;m Rewas Khatri. I work across secure backends, applied AI, and open source, with a focus on validation, clear boundaries, and software that can explain what it did.</p>
             <div className="hero-actions">
               <a className="primary-button button-md" href="mailto:rewaskhatri02@gmail.com">Start a conversation</a>
@@ -84,16 +85,19 @@ export default function Home() {
           </div>
 
           <figure className="profile-portrait" data-reveal>
-            <Image
-              src="/rewas-professional.png"
-              alt="Professional portrait of Rewas Khatri"
-              width={1254}
-              height={1254}
-              loading="eager"
-              sizes="(max-width: 896px) 100vw, 42vw"
-            />
-            <div className="portrait-status caption-3"><span /> Available for meaningful work</div>
-            <figcaption className="caption-3">Software engineer · AI &amp; backend systems</figcaption>
+            <div className="portrait-photo">
+              <Image
+                src="/rewas-professional.png"
+                alt="Professional portrait of Rewas Khatri"
+                width={1254}
+                height={1254}
+                loading="eager"
+                sizes="(max-width: 896px) 100vw, 42vw"
+              />
+            </div>
+            <pre className="profile-ascii-art" aria-label="ASCII rendering of Rewas Khatri">{profileAscii}</pre>
+            <div className="portrait-mode caption-3" aria-hidden="true">PHOTO / ASCII</div>
+            <figcaption className="caption-3">One portrait, two render modes</figcaption>
           </figure>
         </section>
 
@@ -130,9 +134,21 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="pixel-break" aria-label="Pixel avatar of Rewas Khatri">
+          <div className="pixel-copy" data-reveal>
+            <p className="pixel-kicker">PLAYER 01</p>
+            <h2 className="heading-3">Curious by default.<br />Persistent by practice.</h2>
+            <p className="body-3">Currently exploring secure agent systems, retrieval quality, and open-source engineering.</p>
+          </div>
+          <figure className="pixel-avatar" data-reveal>
+            <Image src="/rewas-pixel-avatar.png" alt="16-bit game avatar of Rewas Khatri holding a laptop" width={1024} height={1536} />
+            <figcaption>REWAS · LVL 01 · BUILDING</figcaption>
+          </figure>
+        </section>
+
         <section className="statement-section" aria-label="Engineering philosophy">
           <div className="avatar-note" data-reveal>
-            <Image src="/rewas-professional.png" alt="Portrait of Rewas Khatri" width={1254} height={1254} />
+            <Image src="/rewas-ascii.png" alt="ASCII avatar of Rewas Khatri" width={1024} height={1024} />
             <div><span className="title-2">Rewas Khatri</span><span className="caption-2">Learning in public. Building with intent.</span></div>
           </div>
           <RevealText text="Good software is not the longest feature list. It is the smallest set of decisions that keeps working under pressure." />
@@ -152,6 +168,14 @@ export default function Home() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="mountain-section" aria-label="Personal portrait in the mountains">
+          <figure data-reveal>
+            <Image src="/rewas-mountains.png" alt="Rewas Khatri looking across a mountain landscape" width={1200} height={1600} sizes="100vw" />
+            <figcaption><span>Outside the editor</span><span>Sukna · curiosity travels</span></figcaption>
+          </figure>
+          <p className="mountain-note heading-3" data-reveal>Good engineering starts with paying attention—to systems, to people, and to the world outside the screen.</p>
         </section>
 
         <section className="journey-section" id="journey">
@@ -213,10 +237,11 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>
-        <p className="caption-2">© 2026 Rewas Khatri</p>
-        <div><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
-        <a href="#top">Back to top</a>
+      <footer className="site-footer">
+        <p className="footer-wordmark">REWAS<br />KHATRI</p>
+        <p className="footer-tagline">Secure backends, applied AI, and open-source work—built with evidence.</p>
+        <div className="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#top">Back to top</a></div>
+        <p className="footer-meta">© 2026 · Ghaziabad, India</p>
       </footer>
     </>
   );

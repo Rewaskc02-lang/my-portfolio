@@ -29,14 +29,10 @@ export function AsciiMagicArt() {
 
   return (
     <figure className="ascii-magic" data-reveal>
-      <div className="ascii-magic-header">
-        <span>rewas / building-in-public</span>
-        <span aria-hidden="true">● ● ●</span>
-      </div>
       <div className="ascii-magic-stage">
         <pre ref={artRef} aria-label="Animated ASCII Git branch diagram">Loading commit graph…</pre>
       </div>
-      <figcaption>Live ASCII artwork powered by ASCII Magic Art · motion respects your system preference</figcaption>
+      <figcaption>Live commit graph · rendered as ASCII · reduced-motion safe</figcaption>
     </figure>
   );
 }

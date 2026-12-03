@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-03",
+  "framework": "Next.js 16 App Router",
+  "fonts": ["Geist Sans", "Geist Mono"],
+  "motion": ["Lenis", "IntersectionObserver"],
+  "spacing": "4pt token scale",
+  "palette": "Cobalt on cool paper",
+  "preEmitCritique": "P5 H5 E4 S5 R4 V5",
+  "slopTest": "pass: all 58 gates",
+  "responsiveChecks": [320, 375, 390, 414, 768, 1280]
+}
