@@ -64,15 +64,15 @@ main { position: relative; }
 .text-link:hover, .project-link:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .proof-line { color: var(--color-muted); margin: var(--space-lg) 0 0; max-width: 58ch; }
 
-.profile-portrait { aspect-ratio: 1; background: var(--color-graphite); border: var(--rule-thin) solid var(--color-rule-strong); border-radius: var(--radius-md); margin: 0; outline: none; overflow: hidden; position: relative; }
+.profile-portrait { appearance: none; aspect-ratio: 1; background: var(--color-graphite); border: var(--rule-thin) solid var(--color-rule-strong); border-radius: var(--radius-md); color: inherit; cursor: pointer; display: block; font: inherit; margin: 0; outline: none; overflow: hidden; padding: 0; position: relative; text-align: inherit; width: 100%; }
 .profile-portrait:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .portrait-photo, .portrait-photo img { height: 100%; width: 100%; }
 .portrait-photo img { display: block; object-fit: contain; object-position: center; }
 .profile-ascii-art { background: var(--color-graphite); clip-path: inset(0 0 0 50%); inset: 0; opacity: 1; overflow: hidden; position: absolute; transition: clip-path var(--dur-reveal) var(--ease-in-out); will-change: clip-path; }
 .profile-ascii-art img { display: block; filter: contrast(1.15); height: 100%; object-fit: cover; width: 100%; }
-.profile-portrait:hover .profile-ascii-art, .profile-portrait:focus-within .profile-ascii-art { clip-path: inset(0 0 0 0); opacity: 1; }
+.profile-portrait.is-ascii .profile-ascii-art { clip-path: inset(0 0 0 0); }
 .portrait-mode { background: var(--color-paper); border: var(--rule-thin) solid var(--color-rule); color: var(--color-ink); inset-block-start: var(--space-md); inset-inline-end: var(--space-md); padding: var(--space-xs) var(--space-sm); position: absolute; }
-.profile-portrait figcaption { background: var(--color-ink); color: var(--color-paper); inset-block-end: var(--space-md); inset-inline-start: var(--space-md); padding: var(--space-xs) var(--space-sm); position: absolute; }
+.portrait-caption { background: var(--color-ink); color: var(--color-paper); inset-block-end: var(--space-md); inset-inline-start: var(--space-md); padding: var(--space-xs) var(--space-sm); position: absolute; }
 
 .ascii-interlude { align-items: center; background: var(--color-graphite); color: var(--color-graphite-ink); display: grid; gap: var(--space-2xl); grid-template-columns: minmax(16rem, .62fr) minmax(0, 1.38fr); padding: var(--space-3xl) max(var(--space-md), calc((100% - 78rem) / 2)); }
 .ascii-interlude .heading-3 { color: var(--color-graphite-ink); }

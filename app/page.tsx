@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { AsciiMagicArt } from './components/AsciiMagicArt';
 import { Navigation } from './components/Navigation';
+import { ProfilePortrait } from './components/ProfilePortrait';
 import { RevealText } from './components/RevealText';
 
 const projects = [
@@ -83,35 +84,7 @@ export default function Home() {
             <p className="proof-line caption-2">8 upstream pull requests across 5 open source organisations · 200+ DSA problems solved</p>
           </div>
 
-          <figure
-            className="profile-portrait"
-            data-reveal
-            tabIndex={0}
-            aria-label="Split photo and ASCII portrait of Rewas Khatri. Hover, focus, or tap to expand the ASCII version."
-          >
-            <div className="portrait-photo">
-              <Image
-                src="/rewas-professional.png"
-                alt="Professional portrait of Rewas Khatri"
-                width={1254}
-                height={1254}
-                loading="eager"
-                sizes="(max-width: 896px) 100vw, 42vw"
-              />
-            </div>
-            <div className="profile-ascii-art">
-              <Image
-                src="/rewas-ascii.png"
-                alt="High-contrast ASCII portrait of Rewas Khatri"
-                width={1024}
-                height={1024}
-                sizes="(max-width: 896px) 100vw, 42vw"
-                unoptimized
-              />
-            </div>
-            <div className="portrait-mode caption-3" aria-hidden="true">PHOTO / ASCII</div>
-            <figcaption className="caption-3">One portrait, two render modes</figcaption>
-          </figure>
+          <ProfilePortrait />
         </section>
 
         <section className="ascii-interlude" aria-label="Animated development artwork">
