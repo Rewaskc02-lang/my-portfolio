@@ -7,6 +7,7 @@ const projects = [
   {
     index: 'A',
     title: 'Antix',
+    kind: 'Independent · Systems engineering',
     role: 'Security first agent infrastructure',
     description: 'An encrypted bridge for controlling local coding agents from any device. The system uses an outbound only desktop worker, a blind relay, explicit approvals, recovery flows, and a mobile control surface.',
     evidence: ['TypeScript', 'End to end encryption', 'Protocol design', 'PWA'],
@@ -15,6 +16,7 @@ const projects = [
   {
     index: 'B',
     title: 'Signalpost',
+    kind: 'Independent · Python engineering',
     role: 'Registry intelligence agent',
     description: 'An asynchronous Python pipeline that validates Norwegian company records, reconciles official data, tracks changes in SQLite, and produces evidence backed summaries with strict anti hallucination checks.',
     evidence: ['Python', 'AsyncIO', 'Validation', '80 offline tests'],
@@ -23,11 +25,38 @@ const projects = [
   {
     index: 'C',
     title: 'CartOrchestrator',
+    kind: 'Independent · Applied AI',
     role: 'Guarded AI commerce system',
     description: 'A commerce agent where the model proposes tool calls while the server owns prices, inventory, payments, rate limits, and audit logs. Razorpay webhooks are verified and order changes stay deterministic.',
     evidence: ['Node.js', 'MongoDB', 'Gemini tools', 'WebSockets'],
     href: 'https://github.com/Rewaskc02-lang/CartOrchestrator',
   },
+  {
+    index: 'D',
+    title: 'AutoCare Pro',
+    kind: 'Independent · Full stack system',
+    role: 'Fleet service management',
+    description: 'A role aware vehicle maintenance platform with secure cookie sessions, owner scoped data, work order approval, itemised invoices, service history, and preventative maintenance tracking.',
+    evidence: ['Node.js', 'Express', 'MongoDB', 'JWT and RBAC'],
+    href: 'https://github.com/Rewaskc02-lang/Vehicle_Service',
+  },
+  {
+    index: 'E',
+    title: 'PDF RAG Lab',
+    kind: 'Independent · Retrieval engineering',
+    role: 'Grounded document assistant',
+    description: 'A multi file retrieval pipeline with PDF extraction, overlapping chunks, ChromaDB vectors, cross encoder reranking, Gemini answers, and retrieval evaluation through Hit Rate at K and MRR.',
+    evidence: ['Python', 'ChromaDB', 'Reranking', 'Evaluation'],
+    href: 'https://github.com/Rewaskc02-lang/pdf-rag-project-3',
+  },
+];
+
+const contributions = [
+  ['CNCF krkn', 'Kubernetes chaos testing', 'Corrected disruption calculations so exact kill counts remain valid under exclusion label filtering.'],
+  ['Rocket.Chat', 'Security and TypeScript', 'Hardened a deserialisation utility against prototype pollution while preserving valid zero and empty string values.'],
+  ['DeepChem', 'Scientific ML and Python', 'Fixed an unexpected assertion during random group split cross validation.'],
+  ['GreedyBear', 'Cybersecurity and Django', 'Prevented a session timestamp regression while threat intelligence honeypot sessions are merged.'],
+  ['Accord Project', 'Smart legal contracts and React', 'Added resilient exception handling and safe fallback state for corrupted shared URLs.'],
 ];
 
 const strengths = [
@@ -48,29 +77,29 @@ export default function Home() {
             <h1 className="heading-1">I build systems that stay useful when the demo ends.</h1>
             <p className="hero-lede body-2">I&apos;m Rewas Khatri. I work across secure backends, applied AI, and open source, with a focus on validation, clear boundaries, and software that can explain what it did.</p>
             <div className="hero-actions">
-              <a className="primary-button button-md" href="mailto:rewaskhatri02@email.com">Start a conversation</a>
+              <a className="primary-button button-md" href="mailto:rewaskhatri02@gmail.com">Start a conversation</a>
               <a className="text-link button-md" href="/Rewas_Khatri_Resume.pdf" download>Download résumé</a>
             </div>
             <p className="proof-line caption-2">8 upstream pull requests across 5 open source organisations · 200+ DSA problems solved</p>
           </div>
 
           <figure className="ascii-portrait" data-reveal>
-            <Image className="portrait-underlay" src="/rewas-studio.png" alt="Studio portrait of Rewas Khatri" width={1200} height={1200} priority />
-            <pre aria-hidden="true">{profileAscii}</pre>
-            <figcaption className="caption-3">Portrait rendered from source image · ASCII study 01</figcaption>
+            <pre role="img" aria-label="ASCII portrait of Rewas Khatri">{profileAscii}</pre>
+            <figcaption className="caption-3">Original photo translated directly into ASCII · no face generation</figcaption>
           </figure>
         </section>
 
         <section className="project-section" id="work">
           <header className="section-header" data-reveal>
             <p className="eyebrow caption-1">Selected work</p>
-            <h2 className="heading-2">Three projects that show how I think.</h2>
+            <h2 className="heading-2">Five projects that show how I think.</h2>
           </header>
           <div className="project-list">
             {projects.map((project) => (
               <article className="project" key={project.title} data-reveal>
                 <div className="project-index caption-3">{project.index}</div>
                 <div className="project-main">
+                  <p className="project-kind caption-3">{project.kind}</p>
                   <p className="project-role caption-1">{project.role}</p>
                   <h3 className="heading-3">{project.title}</h3>
                   <p className="body-3">{project.description}</p>
@@ -86,7 +115,7 @@ export default function Home() {
 
         <section className="statement-section" aria-label="Engineering philosophy">
           <div className="avatar-note" data-reveal>
-            <Image src="/rewas-avatar.png" alt="Rewas Khatri" width={512} height={512} />
+            <Image src="/rewas-ascii.png" alt="ASCII avatar of Rewas Khatri" width={1024} height={1024} />
             <div><span className="title-2">Rewas Khatri</span><span className="caption-2">Learning in public. Building with intent.</span></div>
           </div>
           <RevealText text="Good software is not the longest feature list. It is the smallest set of decisions that keeps working under pressure." />
@@ -133,24 +162,36 @@ export default function Home() {
           </ol>
         </section>
 
-        <section className="open-source" data-reveal>
-          <div>
+        <section className="contributions-section" aria-labelledby="contributions-title">
+          <header className="section-header" data-reveal>
             <p className="eyebrow caption-1">Open source</p>
-            <h2 className="heading-3">Small patches, real codebases.</h2>
+            <h2 className="heading-2" id="contributions-title">Contributing inside established teams.</h2>
+            <p className="section-intro body-3">These patches were made in shared open source codebases, where the work has to respect an existing architecture, review process, and contributor community.</p>
+          </header>
+          <div className="contribution-list">
+            {contributions.map(([name, area, detail]) => (
+              <article className="contribution" key={name} data-reveal>
+                <div><h3 className="title-1">{name}</h3><p className="caption-1">{area}</p></div>
+                <p className="body-3">{detail}</p>
+              </article>
+            ))}
           </div>
-          <p className="body-3">My contributions include Kubernetes chaos testing in CNCF krkn, prototype pollution hardening in Rocket.Chat, cross validation fixes in DeepChem, threat intelligence session fixes in GreedyBear, and resilient state handling in Accord Project.</p>
         </section>
 
         <section className="contact-section" id="contact">
           <div className="contact-copy" data-reveal>
             <p className="eyebrow caption-1">Build something serious</p>
             <h2 className="heading-2">I&apos;m looking for strong problems, honest feedback, and teams that care about the details.</h2>
-            <a className="primary-button button-lg" href="mailto:rewaskhatri02@email.com">Email Rewas</a>
+            <div className="contact-actions">
+              <a className="primary-button button-lg" href="mailto:rewaskhatri02@gmail.com">Email Rewas</a>
+              <a className="text-link button-md" href="tel:+919635053235">Call Rewas</a>
+            </div>
           </div>
           <div className="contact-links" data-reveal>
             <a href="https://github.com/Rewaskc02-lang" target="_blank" rel="noreferrer"><span className="title-2">GitHub</span><span className="caption-2">Code and current work</span></a>
             <a href="https://www.linkedin.com/in/rewas-khatri-5ab924380/" target="_blank" rel="noreferrer"><span className="title-2">LinkedIn</span><span className="caption-2">Profile and updates</span></a>
             <a href="/Rewas_Khatri_Resume.pdf" target="_blank"><span className="title-2">Résumé</span><span className="caption-2">Education and experience</span></a>
+            <a href="tel:+919635053235"><span className="title-2">+91 96350 53235</span><span className="caption-2">Phone</span></a>
           </div>
         </section>
       </main>

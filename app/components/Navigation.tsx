@@ -18,7 +18,7 @@ export function Navigation() {
         <a className="nav-mark" href="#top" aria-label="Rewas Khatri home">RK</a>
         <nav className="desktop-links" aria-label="Primary navigation">
           {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
-          <a className="nav-cta" href="mailto:rewaskhatri02@email.com">Contact</a>
+          <a className="nav-cta" href="mailto:rewaskhatri02@gmail.com">Contact</a>
         </nav>
         <button
           className={`menu-button ${open ? 'is-open' : ''}`}
@@ -35,7 +35,7 @@ export function Navigation() {
           {links.map((link, index) => (
             <a href={link.href} key={link.href} style={{ '--delay': `${index * 60}ms` } as React.CSSProperties} onClick={() => setOpen(false)}>{link.label}</a>
           ))}
-          <a href="mailto:rewaskhatri02@email.com" style={{ '--delay': '180ms' } as React.CSSProperties}>Contact</a>
+          <a href="mailto:rewaskhatri02@gmail.com" style={{ '--delay': '180ms' } as React.CSSProperties}>Contact</a>
         </nav>
       </div>
     </>
