@@ -84,7 +84,12 @@ export default function Home() {
             <p className="proof-line caption-2">8 upstream pull requests across 5 open source organisations · 200+ DSA problems solved</p>
           </div>
 
-          <figure className="profile-portrait" data-reveal>
+          <figure
+            className="profile-portrait"
+            data-reveal
+            tabIndex={0}
+            aria-label="Portrait of Rewas Khatri. Hover, focus, or tap to reveal the ASCII version."
+          >
             <div className="portrait-photo">
               <Image
                 src="/rewas-professional.png"
@@ -96,7 +101,7 @@ export default function Home() {
               />
             </div>
             <pre className="profile-ascii-art" aria-label="ASCII rendering of Rewas Khatri">{profileAscii}</pre>
-            <div className="portrait-mode caption-3" aria-hidden="true">PHOTO / ASCII</div>
+            <div className="portrait-mode caption-3" aria-hidden="true">HOVER / TAP → ASCII</div>
             <figcaption className="caption-3">One portrait, two render modes</figcaption>
           </figure>
         </section>

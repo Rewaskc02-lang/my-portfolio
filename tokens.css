@@ -46,6 +46,7 @@
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;
+  --dur-reveal: 700ms;
   --rule-thin: 1px;
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
