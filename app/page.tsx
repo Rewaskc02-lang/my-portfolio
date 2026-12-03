@@ -87,7 +87,7 @@ export default function Home() {
             className="profile-portrait"
             data-reveal
             tabIndex={0}
-            aria-label="Portrait of Rewas Khatri. Hover, focus, or tap to reveal the ASCII version."
+            aria-label="Split photo and ASCII portrait of Rewas Khatri. Hover, focus, or tap to expand the ASCII version."
           >
             <div className="portrait-photo">
               <Image
@@ -109,7 +109,7 @@ export default function Home() {
                 unoptimized
               />
             </div>
-            <div className="portrait-mode caption-3" aria-hidden="true">HOVER / TAP → ASCII</div>
+            <div className="portrait-mode caption-3" aria-hidden="true">PHOTO / ASCII</div>
             <figcaption className="caption-3">One portrait, two render modes</figcaption>
           </figure>
         </section>

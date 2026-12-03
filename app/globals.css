@@ -68,7 +68,7 @@ main { position: relative; }
 .profile-portrait:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .portrait-photo, .portrait-photo img { height: 100%; width: 100%; }
 .portrait-photo img { display: block; object-fit: contain; object-position: center; }
-.profile-ascii-art { background: var(--color-graphite); clip-path: inset(0 0 0 100%); inset: 0; opacity: 0; overflow: hidden; position: absolute; transition: clip-path var(--dur-reveal) var(--ease-in-out), opacity var(--dur-short) var(--ease-out); will-change: clip-path, opacity; }
+.profile-ascii-art { background: var(--color-graphite); clip-path: inset(0 0 0 50%); inset: 0; opacity: 1; overflow: hidden; position: absolute; transition: clip-path var(--dur-reveal) var(--ease-in-out); will-change: clip-path; }
 .profile-ascii-art img { display: block; filter: contrast(1.15); height: 100%; object-fit: cover; width: 100%; }
 .profile-portrait:hover .profile-ascii-art, .profile-portrait:focus-within .profile-ascii-art { clip-path: inset(0 0 0 0); opacity: 1; }
 .portrait-mode { background: var(--color-paper); border: var(--rule-thin) solid var(--color-rule); color: var(--color-ink); inset-block-start: var(--space-md); inset-inline-end: var(--space-md); padding: var(--space-xs) var(--space-sm); position: absolute; }
