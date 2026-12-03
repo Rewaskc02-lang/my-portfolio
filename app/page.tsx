@@ -2,7 +2,6 @@ import Image from 'next/image';
 import { AsciiMagicArt } from './components/AsciiMagicArt';
 import { Navigation } from './components/Navigation';
 import { RevealText } from './components/RevealText';
-import { profileAscii } from './profileAscii';
 
 const projects = [
   {
@@ -100,7 +99,16 @@ export default function Home() {
                 sizes="(max-width: 896px) 100vw, 42vw"
               />
             </div>
-            <pre className="profile-ascii-art" aria-label="ASCII rendering of Rewas Khatri">{profileAscii}</pre>
+            <div className="profile-ascii-art">
+              <Image
+                src="/rewas-ascii.png"
+                alt="High-contrast ASCII portrait of Rewas Khatri"
+                width={1024}
+                height={1024}
+                sizes="(max-width: 896px) 100vw, 42vw"
+                unoptimized
+              />
+            </div>
             <div className="portrait-mode caption-3" aria-hidden="true">HOVER / TAP → ASCII</div>
             <figcaption className="caption-3">One portrait, two render modes</figcaption>
           </figure>

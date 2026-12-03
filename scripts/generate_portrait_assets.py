@@ -59,7 +59,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    canvas = Image.new("RGB", (1024, 1024), "#f6f7fb")
+    canvas = Image.new("RGB", (1024, 1024), "#111827")
     draw = ImageDraw.Draw(canvas)
     mono = load_font(14)
     cell_width, cell_height = 14, 22
@@ -72,8 +72,8 @@ def main() -> None:
                 continue
             value = sampled.getpixel((x, y))
             mix = value / 255
-            low = (179, 188, 212)
-            high = (34, 72, 214)
+            low = (24, 38, 69)
+            high = (242, 246, 255)
             color = tuple(round(low[i] + (high[i] - low[i]) * mix) for i in range(3))
             draw.text((origin_x + x * cell_width, origin_y + y * cell_height), character, font=mono, fill=color)
 
