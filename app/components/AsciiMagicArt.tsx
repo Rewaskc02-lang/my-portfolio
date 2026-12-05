@@ -14,10 +14,11 @@ export function AsciiMagicArt() {
       import('ascii-magic-art/runtime/player.js'),
     ]).then(([piece, player]) => {
       if (!active || !artRef.current) return;
+      const mono = getComputedStyle(document.documentElement).getPropertyValue('--color-ascii').trim();
       stop = player.play(artRef.current, piece, {
         speed: 0.72,
         maxFps: 24,
-        look: { mono: '#cef549' },
+        look: { mono },
       });
     });
 

@@ -12,6 +12,11 @@
   --color-accent-dark: oklch(43% 0.19 258);
   --color-accent-ink: oklch(98% 0.008 250);
   --color-signal: oklch(67% 0.205 42);
+  --color-capture: oklch(60% 0.22 28);
+  --color-capture-dark: oklch(43% 0.17 28);
+  --color-capture-light: oklch(95% 0.025 78);
+  --color-success: oklch(70% 0.17 150);
+  --color-ascii: oklch(88% 0.18 122);
   --color-graphite: oklch(21% 0.022 258);
   --color-graphite-2: oklch(27% 0.026 258);
   --color-graphite-ink: oklch(94% 0.01 250);
@@ -32,6 +37,7 @@
   --space-3xl: 6rem;
   --space-4xl: 9rem;
   --text-xs: 0.75rem;
+  --text-2xs: 0.625rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-md: 1.25rem;

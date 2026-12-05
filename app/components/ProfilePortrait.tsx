@@ -2,13 +2,13 @@
 
 import Image from 'next/image';
 import { useState, type PointerEvent } from 'react';
-import { nextPortraitMode, type PortraitMode } from './profilePortraitState';
+import { nextPortraitMode, shouldShowFullAscii, type PortraitMode } from './profilePortraitState';
 
 export function ProfilePortrait() {
   const [mode, setMode] = useState<PortraitMode>('split');
   const [hoverPreview, setHoverPreview] = useState(false);
   const [suppressHover, setSuppressHover] = useState(false);
-  const showFullAscii = mode === 'ascii' || (hoverPreview && !suppressHover);
+  const showFullAscii = shouldShowFullAscii(mode, hoverPreview, suppressHover);
 
   const handleToggle = () => {
     const nextMode = nextPortraitMode(mode);

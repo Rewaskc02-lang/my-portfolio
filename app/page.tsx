@@ -1,8 +1,10 @@
 import Image from 'next/image';
 import { AsciiMagicArt } from './components/AsciiMagicArt';
+import { ContactFooter } from './components/ContactFooter';
 import { Navigation } from './components/Navigation';
 import { ProfilePortrait } from './components/ProfilePortrait';
 import { RevealText } from './components/RevealText';
+import { SkillDex } from './components/SkillDex';
 
 const projects = [
   {
@@ -132,6 +134,8 @@ export default function Home() {
           </figure>
         </section>
 
+        <SkillDex />
+
         <section className="statement-section" aria-label="Engineering philosophy">
           <div className="avatar-note" data-reveal>
             <Image src="/rewas-ascii.png" alt="ASCII avatar of Rewas Khatri" width={1024} height={1024} />
@@ -205,30 +209,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="contact-section" id="contact">
-          <div className="contact-copy" data-reveal>
-            <p className="eyebrow caption-1">Build something serious</p>
-            <h2 className="heading-2">I&apos;m looking for strong problems, honest feedback, and teams that care about the details.</h2>
-            <div className="contact-actions">
-              <a className="primary-button button-lg" href="mailto:rewaskhatri02@gmail.com">Email Rewas</a>
-              <a className="text-link button-md" href="tel:+919635053235">Call Rewas</a>
-            </div>
-          </div>
-          <div className="contact-links" data-reveal>
-            <a href="https://github.com/Rewaskc02-lang" target="_blank" rel="noreferrer"><span className="title-2">GitHub</span><span className="caption-2">Code and current work</span></a>
-            <a href="https://www.linkedin.com/in/rewas-khatri-5ab924380/" target="_blank" rel="noreferrer"><span className="title-2">LinkedIn</span><span className="caption-2">Profile and updates</span></a>
-            <a href="/Rewas_Khatri_Resume.pdf" target="_blank"><span className="title-2">Résumé</span><span className="caption-2">Education and experience</span></a>
-            <a href="tel:+919635053235"><span className="title-2">+91 96350 53235</span><span className="caption-2">Phone</span></a>
-          </div>
-        </section>
       </main>
-
-      <footer className="site-footer">
-        <p className="footer-wordmark">REWAS<br />KHATRI</p>
-        <p className="footer-tagline">Secure backends, applied AI, and open-source work—built with evidence.</p>
-        <div className="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#top">Back to top</a></div>
-        <p className="footer-meta">© 2026 · Ghaziabad, India</p>
-      </footer>
+      <ContactFooter />
     </>
   );
 }

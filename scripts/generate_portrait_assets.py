@@ -40,18 +40,18 @@ def main() -> None:
     args = parser.parse_args()
 
     portrait = crop_face(Image.open(args.source).convert("RGB"))
-    gray = ImageEnhance.Contrast(ImageOps.grayscale(portrait)).enhance(1.22)
+    gray = ImageOps.equalize(ImageEnhance.Contrast(ImageOps.grayscale(portrait)).enhance(1.3))
 
-    columns, rows = 68, 42
+    columns, rows = 64, 64
     sampled = gray.resize((columns, rows), Image.Resampling.LANCZOS)
-    chars = " .,:;irsXA253hMHGS#9B&@"
+    chars = "@%#*+=-:. "
     text_lines: list[str] = []
     for y in range(rows):
         line = ""
         for x in range(columns):
             value = sampled.getpixel((x, y))
             line += chars[value * (len(chars) - 1) // 255]
-        text_lines.append(line.rstrip())
+        text_lines.append(line)
 
     ascii_portrait = "\n".join(text_lines)
     ASCII_TEXT_TARGET.write_text(
@@ -61,10 +61,10 @@ def main() -> None:
 
     canvas = Image.new("RGB", (1024, 1024), "#111827")
     draw = ImageDraw.Draw(canvas)
-    mono = load_font(14)
-    cell_width, cell_height = 14, 22
-    origin_x = (1024 - columns * cell_width) // 2
-    origin_y = (1024 - rows * cell_height) // 2
+    mono = load_font(16)
+    cell_width, cell_height = 16, 16
+    origin_x = 0
+    origin_y = 0
 
     for y, line in enumerate(text_lines):
         for x, character in enumerate(line):
@@ -72,7 +72,7 @@ def main() -> None:
                 continue
             value = sampled.getpixel((x, y))
             mix = value / 255
-            low = (24, 38, 69)
+            low = (58, 91, 177)
             high = (242, 246, 255)
             color = tuple(round(low[i] + (high[i] - low[i]) * mix) for i in range(3))
             draw.text((origin_x + x * cell_width, origin_y + y * cell_height), character, font=mono, fill=color)
