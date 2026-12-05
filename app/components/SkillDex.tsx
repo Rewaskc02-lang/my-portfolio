@@ -32,7 +32,7 @@ export function SkillDex() {
         <div className="skilldex-arc" aria-hidden="true" />
         <Image
           className="skilldex-avatar"
-          src="/rewas-skilldex-avatar.png"
+          src="/rewas-skilldex-avatar-v2.png"
           alt="Pixel-art avatar of Rewas throwing a skill capture orb"
           width={1280}
           height={1280}
