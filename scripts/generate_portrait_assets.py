@@ -6,8 +6,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 ASCII_TEXT_TARGET = ROOT / "app" / "profileAscii.ts"
-ASCII_IMAGE_TARGET = ROOT / "public" / "rewas-ascii-v2.png"
-PROFILE_IMAGE_TARGET = ROOT / "public" / "rewas-real-profile.png"
+ASCII_IMAGE_TARGET = ROOT / "public" / "rewas-ascii-v3.png"
 
 
 def crop_face(image: Image.Image) -> Image.Image:
@@ -173,7 +172,6 @@ def main() -> None:
 
     cropped = crop_face(Image.open(args.source).convert("RGB"))
     portrait, subject_mask = format_real_portrait(cropped)
-    portrait.save(PROFILE_IMAGE_TARGET, optimize=True)
     text_lines = render_ascii(portrait, subject_mask, ASCII_IMAGE_TARGET, edge_aware=False)
 
     ascii_portrait = "\n".join(text_lines)
@@ -188,7 +186,6 @@ def main() -> None:
         render_braille_variant(portrait, subject_mask, args.variants_dir / "braille-dither.png")
         render_ascii(portrait, subject_mask, args.variants_dir / "edge-aware.png", edge_aware=True)
 
-    print(f"Wrote {PROFILE_IMAGE_TARGET.relative_to(ROOT)}")
     print(f"Wrote {ASCII_IMAGE_TARGET.relative_to(ROOT)}")
     print(f"Wrote {ASCII_TEXT_TARGET.relative_to(ROOT)}")
 

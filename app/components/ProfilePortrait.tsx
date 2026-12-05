@@ -39,8 +39,8 @@ export function ProfilePortrait() {
     >
       <span className="portrait-photo">
         <Image
-          src="/rewas-real-profile.png"
-          alt="Real portrait of Rewas Khatri"
+          src="/rewas-professional.png"
+          alt="Professional portrait of Rewas Khatri"
           width={1254}
           height={1254}
           loading="eager"
@@ -49,7 +49,7 @@ export function ProfilePortrait() {
       </span>
       <span className="profile-ascii-art">
         <Image
-          src="/rewas-ascii-v2.png"
+          src="/rewas-ascii-v3.png"
           alt="Dense tonal ASCII portrait of Rewas Khatri"
           width={1024}
           height={1024}

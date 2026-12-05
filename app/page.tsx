@@ -138,7 +138,7 @@ export default function Home() {
 
         <section className="statement-section" aria-label="Engineering philosophy">
           <div className="avatar-note" data-reveal>
-            <Image src="/rewas-ascii-v2.png" alt="ASCII avatar of Rewas Khatri" width={1024} height={1024} />
+            <Image src="/rewas-ascii-v3.png" alt="ASCII avatar of Rewas Khatri" width={1024} height={1024} />
             <div><span className="title-2">Rewas Khatri</span><span className="caption-2">Learning in public. Building with intent.</span></div>
           </div>
           <RevealText text="Good software is not the longest feature list. It is the smallest set of decisions that keeps working under pressure." />
