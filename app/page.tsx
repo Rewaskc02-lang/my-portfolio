@@ -75,9 +75,13 @@ export default function Home() {
       <Navigation />
       <main id="main">
         <section className="hero" id="top">
-          <div className="hero-copy" data-reveal>
+          <div className="hero-copy" data-motion>
             <p className="eyebrow caption-1"><span /> Software engineering student · Ghaziabad, India</p>
-            <h1 className="heading-1">Systems that hold up after demos.</h1>
+            <h1 className="heading-1" aria-label="Systems that hold up after demos.">
+              <span className="hero-motion-line"><span>Systems that</span></span>
+              <span className="hero-motion-line"><span>hold up after</span></span>
+              <span className="hero-motion-line hero-motion-line-accent"><span>demos.</span></span>
+            </h1>
             <p className="hero-lede body-2">I&apos;m Rewas Khatri. I work across secure backends, applied AI, and open source, with a focus on validation, clear boundaries, and software that can explain what it did.</p>
             <div className="hero-actions">
               <a className="primary-button button-md" href="mailto:rewaskhatri02@gmail.com">Start a conversation</a>
@@ -99,14 +103,18 @@ export default function Home() {
         </section>
 
         <section className="project-section" id="work">
-          <header className="section-header" data-reveal>
-            <p className="eyebrow caption-1">Selected work</p>
-            <h2 className="heading-2">Five projects that show how I think.</h2>
-          </header>
-          <div className="project-list">
+          <div className="project-intro">
+            <header className="section-header">
+              <p className="project-terminal caption-1">~/rewas/work <span>—list</span></p>
+              <h2 className="heading-2">Five builds.<br />Five engineering decisions.</h2>
+              <p className="section-intro body-3">Each project is a case file: the problem, the boundary, and the evidence that the system works beyond a demo.</p>
+              <div className="project-scroll-note caption-3"><span aria-hidden="true">↓</span> Scroll through the stack</div>
+            </header>
+          </div>
+          <div className="project-list project-stack">
             {projects.map((project) => (
-              <article className="project" key={project.title} data-reveal>
-                <div className="project-index caption-3">{project.index}</div>
+              <article className="project" key={project.title} data-project>
+                <div className="project-index caption-3">0{project.index}</div>
                 <div className="project-main">
                   <p className="project-kind caption-3">{project.kind}</p>
                   <p className="project-role caption-1">{project.role}</p>
@@ -123,12 +131,12 @@ export default function Home() {
         </section>
 
         <section className="pixel-break" aria-label="Pixel avatar of Rewas Khatri">
-          <div className="pixel-copy" data-reveal>
+          <div className="pixel-copy">
             <p className="pixel-kicker">PLAYER 01</p>
             <h2 className="heading-3">Curious by default.<br />Persistent by practice.</h2>
             <p className="body-3">Currently exploring secure agent systems, retrieval quality, and open-source engineering.</p>
           </div>
-          <figure className="pixel-avatar" data-reveal>
+          <figure className="pixel-avatar" data-motion>
             <Image src="/rewas-pixel-avatar.png" alt="16-bit game avatar of Rewas Khatri holding a laptop" width={1024} height={1536} />
             <figcaption>REWAS · LVL 01 · BUILDING</figcaption>
           </figure>

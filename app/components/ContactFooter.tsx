@@ -24,8 +24,11 @@ export function ContactFooter() {
         <span /><span /><span />
       </div>
       <div className="contact-footer-head" data-reveal>
-        <p className="eyebrow caption-1">A clear route to hello</p>
-        <h2 className="contact-footer-title">Let&apos;s build<br />something real.</h2>
+        <p className="footer-wordmark" aria-hidden="true">RK</p>
+        <div>
+          <p className="eyebrow caption-1">A clear route to hello</p>
+          <h2 className="contact-footer-title">Let&apos;s build<br />something real.</h2>
+        </div>
         <p className="contact-footer-intro body-3">For internships, open-source work, project ideas, or thoughtful feedback—the fastest route is email.</p>
       </div>
 

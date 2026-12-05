@@ -42,6 +42,7 @@ export function SkillDex() {
           {skills.map((skill, index) => (
             <button
               className={`skill-orb skill-orb-${index}${active === index ? ' is-active' : ''}`}
+              data-skill-orb
               key={skill.name}
               type="button"
               aria-pressed={active === index}

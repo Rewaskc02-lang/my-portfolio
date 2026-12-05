@@ -3,9 +3,9 @@
 import { useState } from 'react';
 
 const links = [
-  { label: 'Work', href: '#work' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Journey', href: '#journey' },
+  { label: './work', href: '#work' },
+  { label: './skills', href: '#skills' },
+  { label: './journey', href: '#journey' },
 ];
 
 export function Navigation() {
@@ -15,10 +15,10 @@ export function Navigation() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-nav">
-        <a className="nav-mark" href="#top" aria-label="Rewas Khatri home">RK</a>
+        <a className="nav-mark" href="#top" aria-label="Rewas Khatri home"><span aria-hidden="true">●</span> RK/26</a>
         <nav className="desktop-links" aria-label="Primary navigation">
           {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
-          <a className="nav-cta" href="mailto:rewaskhatri02@gmail.com">Contact</a>
+          <a className="nav-cta" href="mailto:rewaskhatri02@gmail.com">email ↗</a>
         </nav>
         <button
           className={`menu-button ${open ? 'is-open' : ''}`}
