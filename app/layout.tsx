@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import './globals.css';
-import { SmoothScroll } from './components/SmoothScroll';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rewaskhatri.dev'),
@@ -23,5 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}><body><SmoothScroll>{children}</SmoothScroll></body></html>;
+  return <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}><body>{children}</body></html>;
 }

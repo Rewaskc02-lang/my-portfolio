@@ -1,61 +1,60 @@
 import Image from 'next/image';
-import { AsciiMagicArt } from './components/AsciiMagicArt';
 import { ContactFooter } from './components/ContactFooter';
 import { Navigation } from './components/Navigation';
 import { ProfilePortrait } from './components/ProfilePortrait';
-import { RevealText } from './components/RevealText';
 import { SkillDex } from './components/SkillDex';
+import { SmoothScroll } from './components/SmoothScroll';
 
 const projects = [
   {
-    index: 'A',
+    id: 'antix',
     title: 'Antix',
-    kind: 'Independent · Systems engineering',
-    role: 'Security first agent infrastructure',
-    description: 'An encrypted bridge for controlling local coding agents from any device. The system uses an outbound only desktop worker, a blind relay, explicit approvals, recovery flows, and a mobile control surface.',
-    evidence: ['TypeScript', 'End to end encryption', 'Protocol design', 'PWA'],
-    href: 'https://github.com/Rewaskc02-lang/Antix',
+    kind: 'Agent infrastructure',
+    role: 'Control a local coding agent from your phone.',
+    description: 'I designed an encrypted bridge with an outbound-only desktop worker, a relay that cannot read message contents, and explicit approval for sensitive actions.',
+    evidence: ['TypeScript', 'Encrypted messaging', 'PWA'],
+    href: null,
   },
   {
-    index: 'B',
+    id: 'signalpost',
     title: 'Signalpost',
-    kind: 'Independent · Python engineering',
-    role: 'Registry intelligence agent',
-    description: 'An asynchronous Python pipeline that validates Norwegian company records, reconciles official data, tracks changes in SQLite, and produces evidence backed summaries with strict anti hallucination checks.',
-    evidence: ['Python', 'AsyncIO', 'Validation', '80 offline tests'],
+    kind: 'Data engineering',
+    role: 'Track changes in Norwegian company records.',
+    description: 'An asynchronous pipeline checks official records, saves change history to SQLite, and validates summaries against the source data.',
+    evidence: ['Python', 'AsyncIO', 'SQLite'],
     href: 'https://github.com/Rewaskc02-lang/Signal_post',
   },
   {
-    index: 'C',
+    id: 'cartorchestrator',
     title: 'CartOrchestrator',
-    kind: 'Independent · Applied AI',
-    role: 'Guarded AI commerce system',
-    description: 'A commerce agent where the model proposes tool calls while the server owns prices, inventory, payments, rate limits, and audit logs. Razorpay webhooks are verified and order changes stay deterministic.',
-    evidence: ['Node.js', 'MongoDB', 'Gemini tools', 'WebSockets'],
+    kind: 'Applied AI',
+    role: 'An AI shopping assistant with server-side controls.',
+    description: 'The model proposes actions and the server checks prices, stock, and payments before changing an order. Razorpay webhooks are verified server-side.',
+    evidence: ['Node.js', 'MongoDB', 'Gemini', 'WebSockets'],
     href: 'https://github.com/Rewaskc02-lang/CartOrchestrator',
   },
   {
-    index: 'D',
+    id: 'autocare',
     title: 'AutoCare Pro',
-    kind: 'Independent · Full stack system',
-    role: 'Fleet service management',
-    description: 'A role aware vehicle maintenance platform with secure cookie sessions, owner scoped data, work order approval, itemised invoices, service history, and preventative maintenance tracking.',
-    evidence: ['Node.js', 'Express', 'MongoDB', 'JWT and RBAC'],
+    kind: 'Full-stack engineering',
+    role: 'Manage vehicle service from work order to invoice.',
+    description: 'A maintenance platform with role-based access, work-order approvals, owner-scoped service records, and itemised invoices.',
+    evidence: ['Express', 'MongoDB', 'JWT'],
     href: 'https://github.com/Rewaskc02-lang/Vehicle_Service',
   },
   {
-    index: 'E',
+    id: 'rag-lab',
     title: 'PDF RAG Lab',
-    kind: 'Independent · Retrieval engineering',
-    role: 'Grounded document assistant',
-    description: 'A multi file retrieval pipeline with PDF extraction, overlapping chunks, ChromaDB vectors, cross encoder reranking, Gemini answers, and retrieval evaluation through Hit Rate at K and MRR.',
-    evidence: ['Python', 'ChromaDB', 'Reranking', 'Evaluation'],
+    kind: 'Retrieval engineering',
+    role: 'Ask questions across a collection of PDFs.',
+    description: 'A retrieval pipeline that extracts, indexes, and reranks passages before answering with Gemini. Retrieval quality is measured with Hit Rate at K and MRR.',
+    evidence: ['Python', 'ChromaDB', 'Cross-encoder reranking'],
     href: 'https://github.com/Rewaskc02-lang/pdf-rag-project-3',
   },
   {
-    index: 'F',
+    id: 'quoteproof',
     title: 'QuoteProof',
-    kind: 'Independent · Full stack procurement',
+    kind: 'Full-stack procurement',
     role: 'Supplier quote comparison',
     description: 'Compare what two suppliers actually charge after pack sizes, minimum orders, shipping and tax. AI suggests item matches for buyer review, and the comparison preserves the quote rows behind each total.',
     evidence: ['Next.js', 'TypeScript', 'Transformers.js', 'PostgreSQL'],
@@ -65,170 +64,137 @@ const projects = [
 ];
 
 const contributions = [
-  ['CNCF krkn', 'Kubernetes chaos testing', 'Corrected disruption calculations so exact kill counts remain valid under exclusion label filtering.'],
-  ['Rocket.Chat', 'Security and TypeScript', 'Hardened a deserialisation utility against prototype pollution while preserving valid zero and empty string values.'],
-  ['DeepChem', 'Scientific ML and Python', 'Fixed an unexpected assertion during random group split cross validation.'],
-  ['GreedyBear', 'Cybersecurity and Django', 'Prevented a session timestamp regression while threat intelligence honeypot sessions are merged.'],
-  ['Accord Project', 'Smart legal contracts and React', 'Added resilient exception handling and safe fallback state for corrupted shared URLs.'],
+  ['Headlamp', 'Kubernetes and React', 'Handled pods with missing status in resource maps.', 'https://github.com/kubernetes-sigs/headlamp/pull/9129'],
+  ['CNCF krkn', 'Kubernetes chaos testing', 'Kept disruption counts accurate when label filters exclude pods.', 'https://github.com/krkn-chaos/krkn/pull/1616'],
+  ['Rocket.Chat', 'TypeScript', 'Improved input handling while preserving valid zero and empty-string values.', 'https://github.com/RocketChat/Rocket.Chat/pull/42288'],
+  ['DeepChem', 'Scientific ML and Python', 'Addressed an assertion failure in grouped cross-validation.', 'https://github.com/deepchem/deepchem/pull/5141'],
+  ['GreedyBear', 'Django', 'Proposed a fix for a timestamp regression when merging sessions.', 'https://github.com/GreedyBear-Project/GreedyBear/pull/1641'],
+  ['Accord Project', 'React', 'Proposed a safe fallback and clear feedback for broken share links.', 'https://github.com/accordproject/template-playground/pull/1001'],
 ];
 
-const strengths = [
-  { title: 'Backend systems', detail: 'Node.js, Express, REST APIs, WebSockets, MongoDB, PostgreSQL, authentication, and role based access.' },
-  { title: 'Applied AI', detail: 'Tool calling, grounded retrieval, validation gates, cross encoder reranking, and deterministic fallbacks.' },
-  { title: 'Reliable Python', detail: 'AsyncIO pipelines, structured data processing, SQLite history, NumPy, pandas, and scikit learn.' },
-  { title: 'Engineering practice', detail: 'Git, automated tests, threat modeling, API contracts, error handling, and deployment workflows.' },
-];
+function ProjectFlow() {
+  return (
+    <figure className="project-flow">
+      <figcaption>How Antix connects</figcaption>
+      <ol className="flow-steps">
+        <li><span>01</span><div><strong>Phone</strong><small>Send a request</small></div></li>
+        <li><span>02</span><div><strong>Blind relay</strong><small>Forward encrypted traffic</small></div></li>
+        <li><span>03</span><div><strong>Desktop worker</strong><small>Run the local agent</small></div></li>
+      </ol>
+    </figure>
+  );
+}
+
+function Project({ project, featured = false }: { project: typeof projects[number]; featured?: boolean }) {
+  const className = featured ? 'project project-featured' : project.demo ? 'project project-with-demo' : 'project';
+
+  return (
+    <article className={className} id={project.id}>
+      <div className="project-main">
+        <p className="project-kind">{project.kind}</p>
+        <h3 className="heading-3">{project.title}</h3>
+        <p className="project-role">{project.role}</p>
+        <p className="project-description">{project.description}</p>
+        <ul className="project-tags" aria-label="Technologies">
+          {project.evidence.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        {project.href && (
+          <div className="project-actions">
+            {project.demo && (
+              <a className="primary-button" href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live demo`}>
+                Open live demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <a className="inline-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}>
+              View source <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
+      </div>
+      {featured && <ProjectFlow />}
+    </article>
+  );
+}
 
 export default function Home() {
   return (
-    <>
+    <SmoothScroll>
       <Navigation />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero" id="top">
-          <div className="hero-copy" data-motion>
-            <p className="eyebrow caption-1"><span /> Software engineering student · Ghaziabad, India</p>
-            <h1 className="heading-1" aria-label="Systems that hold up after demos.">
-              <span className="hero-motion-line"><span>Systems that</span></span>
-              <span className="hero-motion-line"><span>hold up after</span></span>
-              <span className="hero-motion-line hero-motion-line-accent"><span>demos.</span></span>
-            </h1>
-            <p className="hero-lede body-2">I&apos;m Rewas Khatri. I work across secure backends, applied AI, and open source, with a focus on validation, clear boundaries, and software that can explain what it did.</p>
+          <div className="hero-copy">
+            <p className="hero-role">Computer science student <span aria-hidden="true">/</span> India</p>
+            <h1 className="hero-name">Rewas<br />Khatri<span>.</span></h1>
+            <p className="hero-lede">I build secure backends and AI systems that check their inputs, show their sources, and keep people in control.</p>
             <div className="hero-actions">
-              <a className="primary-button button-md" href="mailto:rewaskhatri02@gmail.com">Start a conversation</a>
-              <a className="text-link button-md" href="/Rewas_Khatri_Resume.pdf" download>Download résumé</a>
+              <a className="primary-button button-md" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+              <a className="inline-link" href="/Rewas_Khatri_Resume.pdf" download>Download résumé</a>
             </div>
-            <p className="proof-line caption-2">8 upstream pull requests across 5 open source organisations · 200+ DSA problems solved</p>
           </div>
 
-          <ProfilePortrait />
+          <div className="hero-portrait">
+            <ProfilePortrait />
+          </div>
         </section>
 
-        <section className="ascii-interlude" aria-label="Animated development artwork">
-          <div className="ascii-interlude-copy" data-reveal>
-            <p className="eyebrow caption-1">How the work grows</p>
-            <h2 className="heading-3">Small commits. Clear branches. Better systems.</h2>
-            <p className="body-3">A live commit graph drawn one character at a time—because the process matters as much as the polished result.</p>
+        <section className="work-band" id="work" aria-labelledby="work-title">
+          <div className="page-width">
+            <h2 className="heading-2" id="work-title">Selected work</h2>
+            <Project project={projects[0]} featured />
+            {projects.filter((project) => project.demo).map((project) => <Project key={project.id} project={project} />)}
+            <div className="project-index-grid">
+              {projects.slice(1).filter((project) => !project.demo).map((project) => <Project key={project.id} project={project} />)}
+            </div>
           </div>
-          <AsciiMagicArt />
         </section>
 
-        <section className="project-section" id="work">
-          <div className="project-intro">
-            <header className="section-header">
-              <p className="project-terminal caption-1">~/rewas/work <span>—list</span></p>
-              <h2 className="heading-2">Selected builds.<br />Engineering decisions.</h2>
-              <p className="section-intro body-3">Each project is a case file: the problem, the boundary, and the evidence that the system works beyond a demo.</p>
-              <div className="project-scroll-note caption-3"><span aria-hidden="true">↓</span> Scroll through the stack</div>
-            </header>
-          </div>
-          <div className="project-list project-stack">
-            {projects.map((project) => (
-              <article className="project" key={project.title} data-project>
-                <div className="project-index caption-3">0{project.index}</div>
-                <div className="project-main">
-                  <p className="project-kind caption-3">{project.kind}</p>
-                  <p className="project-role caption-1">{project.role}</p>
-                  <h3 className="heading-3">{project.title}</h3>
-                  <p className="body-3">{project.description}</p>
-                  <ul className="project-tags" aria-label={`${project.title} technologies`}>
-                    {project.evidence.map((item) => <li className="caption-4" key={item}>{item}</li>)}
-                  </ul>
+        <section className="source-band page-width" id="open-source" aria-labelledby="contributions-title">
+          <header>
+            <h2 className="heading-2" id="contributions-title">Open source</h2>
+            <p className="body-3">Selected fixes I submitted to shared codebases.</p>
+            <a className="inline-link" href="https://github.com/pulls?q=is%3Apr+author%3ARewaskc02-lang+is%3Apublic" target="_blank" rel="noreferrer">Browse pull requests <span aria-hidden="true">↗</span></a>
+          </header>
+          <ul className="contribution-list">
+            {contributions.map(([name, area, detail, href]) => (
+              <li className="contribution" key={name}>
+                <div>
+                  <h3><a href={href} target="_blank" rel="noreferrer" aria-label={`${name} pull request`}>{name} <span aria-hidden="true">↗</span></a></h3>
+                  <p className="contribution-area">{area}</p>
                 </div>
-                <a className="project-link button-md" href={project.demo ?? project.href} target="_blank" rel="noreferrer" aria-label={project.demo ? `Open ${project.title} live demo` : `View ${project.title} on GitHub`}>{project.demo ? "Open live demo" : "View repository"}</a>
-              </article>
+                <p>{detail}</p>
+              </li>
             ))}
-          </div>
-        </section>
-
-        <section className="pixel-break" aria-label="Pixel avatar of Rewas Khatri">
-          <div className="pixel-copy">
-            <p className="pixel-kicker">PLAYER 01</p>
-            <h2 className="heading-3">Curious by default.<br />Persistent by practice.</h2>
-            <p className="body-3">Currently exploring secure agent systems, retrieval quality, and open-source engineering.</p>
-          </div>
-          <figure className="pixel-avatar" data-motion>
-            <Image src="/rewas-pixel-avatar.png" alt="16-bit game avatar of Rewas Khatri holding a laptop" width={1024} height={1536} />
-            <figcaption>REWAS · LVL 01 · BUILDING</figcaption>
-          </figure>
+          </ul>
         </section>
 
         <SkillDex />
 
-        <section className="statement-section" aria-label="Engineering philosophy">
-          <div className="avatar-note" data-reveal>
-            <Image src="/rewas-ascii-v3.png" alt="ASCII avatar of Rewas Khatri" width={1024} height={1024} />
-            <div><span className="title-2">Rewas Khatri</span><span className="caption-2">Learning in public. Building with intent.</span></div>
+        <section className="about-band page-width" id="journey" aria-labelledby="journey-title">
+          <div className="about-copy">
+            <h2 className="heading-2" id="journey-title">About me</h2>
+            <p className="body-3">I&apos;m studying computer science and engineering, with a focus on AI and machine learning. Outside class, I explore how to make agent systems easier to test and safer to use.</p>
+            <ol className="education-list">
+              <li>
+                <p className="education-date">2025–2029</p>
+                <h3>Mirai School of Technology</h3>
+                <p>B.Tech in Computer Science and Engineering · AI &amp; ML</p>
+              </li>
+              <li>
+                <p className="education-date">2023 &amp; 2025</p>
+                <h3>Army Public School, Sukna</h3>
+                <p>Class X and Class XII · CBSE</p>
+              </li>
+            </ol>
           </div>
-          <RevealText text="Good software is not the longest feature list. It is the smallest set of decisions that keeps working under pressure." />
-        </section>
-
-        <section className="skills-section" id="skills">
-          <header className="section-header" data-reveal>
-            <p className="eyebrow caption-1">Evidence based skills</p>
-            <h2 className="heading-2">What the repositories actually show.</h2>
-            <p className="section-intro body-3">I am still learning. These are the areas where my work already has concrete depth, not a checklist of every tool I have tried.</p>
-          </header>
-          <div className="strength-grid">
-            {strengths.map((strength) => (
-              <article className="strength" key={strength.title} data-reveal>
-                <h3 className="title-1">{strength.title}</h3>
-                <p className="body-3">{strength.detail}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="mountain-section" aria-label="Personal portrait in the mountains">
-          <figure data-reveal>
-            <Image src="/rewas-mountains.png" alt="Rewas Khatri looking across a mountain landscape" width={1200} height={1600} sizes="100vw" />
-            <figcaption><span>Outside the editor</span><span>Sukna · curiosity travels</span></figcaption>
+          <figure className="about-photo">
+            <Image src="/rewas-mountains.png" alt="Rewas looking across a mountain valley" width={1200} height={1600} sizes="(max-width: 780px) 92vw, 35vw" />
+            <figcaption>Outside the editor</figcaption>
+            <Image className="about-avatar" src="/rewas-pixel-avatar.png" alt="" width={1024} height={1536} sizes="120px" />
           </figure>
-          <p className="mountain-note heading-3" data-reveal>Good engineering starts with paying attention—to systems, to people, and to the world outside the screen.</p>
-        </section>
-
-        <section className="journey-section" id="journey">
-          <header className="section-header" data-reveal>
-            <p className="eyebrow caption-1">Journey</p>
-            <h2 className="heading-2">School foundations to production minded builds.</h2>
-          </header>
-          <ol className="timeline">
-            <li data-reveal>
-              <p className="timeline-year caption-1">2023</p>
-              <div><h3 className="title-1">Army Public School, Sukna</h3><p className="body-3">Completed Class X under CBSE with 86.8%.</p></div>
-            </li>
-            <li data-reveal>
-              <p className="timeline-year caption-1">2025</p>
-              <div><h3 className="title-1">Army Public School, Sukna</h3><p className="body-3">Completed Class XII under CBSE with 86.4% and cleared the NDA written examination.</p></div>
-            </li>
-            <li data-reveal>
-              <p className="timeline-year caption-1">2025 — 2029</p>
-              <div><h3 className="title-1">Mirai School of Technology</h3><p className="body-3">B.Tech in Computer Science and Engineering, specialising in AI and ML. Current CGPA: 8.8 out of 10.</p></div>
-            </li>
-            <li data-reveal>
-              <p className="timeline-year caption-1">Now</p>
-              <div><h3 className="title-1">Open source and independent systems</h3><p className="body-3">Contributing fixes across cloud native, security, scientific ML, and smart contract projects while building full stack and agentic systems.</p></div>
-            </li>
-          </ol>
-        </section>
-
-        <section className="contributions-section" aria-labelledby="contributions-title">
-          <header className="section-header" data-reveal>
-            <p className="eyebrow caption-1">Open source</p>
-            <h2 className="heading-2" id="contributions-title">Contributing inside established teams.</h2>
-            <p className="section-intro body-3">These patches were made in shared open source codebases, where the work has to respect an existing architecture, review process, and contributor community.</p>
-          </header>
-          <div className="contribution-list">
-            {contributions.map(([name, area, detail]) => (
-              <article className="contribution" key={name} data-reveal>
-                <div><h3 className="title-1">{name}</h3><p className="caption-1">{area}</p></div>
-                <p className="body-3">{detail}</p>
-              </article>
-            ))}
-          </div>
         </section>
 
       </main>
       <ContactFooter />
-    </>
+    </SmoothScroll>
   );
 }

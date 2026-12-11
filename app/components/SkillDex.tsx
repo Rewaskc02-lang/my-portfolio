@@ -4,31 +4,34 @@ import Image from 'next/image';
 import { useState } from 'react';
 
 const skills = [
-  { name: 'Secure APIs', proof: 'Authentication, RBAC, validation, audit logs' },
-  { name: 'Async Python', proof: 'Concurrent pipelines, SQLite history, testing' },
-  { name: 'RAG Systems', proof: 'Chunking, reranking, grounding, evaluation' },
-  { name: 'Agent Tools', proof: 'Guarded tool calls and deterministic fallbacks' },
-  { name: 'WebSockets', proof: 'Real-time state with server-owned boundaries' },
-  { name: 'Open Source', proof: 'Reviewed patches across five organisations' },
+  { name: 'Secure APIs', proof: 'Role-based permissions and owner-scoped records in AutoCare Pro.', href: '#autocare', project: 'AutoCare Pro' },
+  { name: 'Async Python', proof: 'Concurrent registry lookups and change history in SQLite.', href: '#signalpost', project: 'Signalpost' },
+  { name: 'Retrieval', proof: 'Document chunking, cross-encoder reranking, and retrieval evaluation.', href: '#rag-lab', project: 'PDF RAG Lab' },
+  { name: 'Agent Tools', proof: 'Tool calls that go through server-side checks before orders change.', href: '#cartorchestrator', project: 'CartOrchestrator' },
+  { name: 'WebSockets', proof: 'Live updates between the shopping assistant and server.', href: '#cartorchestrator', project: 'CartOrchestrator' },
+  { name: 'Open Source', proof: 'Fixes and documentation submitted to upstream projects.', href: '#open-source', project: 'Pull requests' },
 ] as const;
 
 export function SkillDex() {
   const [active, setActive] = useState(0);
+  const skill = skills[active];
 
   return (
-    <section className="skilldex" id="skilldex" aria-labelledby="skilldex-title">
-      <div className="skilldex-copy" data-reveal>
-        <p className="skilldex-code caption-1">SKILLDEX · TECH GO</p>
-        <h2 className="heading-2" id="skilldex-title">Catch the skills.<br />Check the evidence.</h2>
-        <p className="body-3">A game-inspired map of the technical strengths that appear repeatedly in my real projects. Select an orb to inspect what sits behind the label.</p>
-        <div className="skilldex-readout" aria-live="polite">
-          <span className="caption-3">ACTIVE SKILL {String(active + 1).padStart(2, '0')}</span>
-          <strong className="title-1">{skills[active].name}</strong>
-          <p className="body-3">{skills[active].proof}</p>
-        </div>
+    <section className="skilldex" id="skills" aria-labelledby="skilldex-title">
+      <div className="skilldex-copy">
+        <h2 className="heading-2" id="skilldex-title">SkillDex</h2>
+        <p className="body-3">Select an orb to see where I put that skill to work.</p>
       </div>
 
-      <div className="skilldex-stage" data-reveal>
+      <div className="skilldex-evidence">
+        <div className="skilldex-readout" aria-live="polite">
+          <h3>{skill.name}</h3>
+          <p className="body-3">{skill.proof}</p>
+        </div>
+        <a className="inline-link" href={skill.href}>{skill.project} <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div className="skilldex-stage" id="skilldex">
         <div className="skilldex-arc" aria-hidden="true" />
         <Image
           className="skilldex-avatar"

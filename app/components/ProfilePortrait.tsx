@@ -30,9 +30,7 @@ export function ProfilePortrait() {
       className={`profile-portrait${showFullAscii ? ' is-ascii' : ''}`}
       type="button"
       aria-pressed={mode === 'ascii'}
-      aria-label={mode === 'ascii'
-        ? 'ASCII portrait of Rewas Khatri. Activate to return to the split photo and ASCII view.'
-        : 'Split photo and ASCII portrait of Rewas Khatri. Activate to expand the ASCII view.'}
+      aria-label="Show full ASCII portrait of Rewas Khatri"
       onClick={handleToggle}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
@@ -40,26 +38,25 @@ export function ProfilePortrait() {
       <span className="portrait-photo">
         <Image
           src="/rewas-professional.png"
-          alt="Professional portrait of Rewas Khatri"
+          alt=""
           width={1254}
           height={1254}
           loading="eager"
-          sizes="(max-width: 896px) 100vw, 42vw"
+          sizes="(max-width: 780px) 92vw, 40vw"
         />
       </span>
       <span className="profile-ascii-art">
         <Image
           src="/rewas-ascii-v3.png"
-          alt="Dense tonal ASCII portrait of Rewas Khatri"
+          alt=""
           width={1024}
           height={1024}
           loading="eager"
-          sizes="(max-width: 896px) 100vw, 42vw"
+          sizes="(max-width: 780px) 92vw, 40vw"
           unoptimized
         />
       </span>
-      <span className="portrait-mode caption-3" aria-hidden="true">PHOTO / ASCII</span>
-      <span className="portrait-caption caption-3">One portrait, two render modes</span>
+      <span className="portrait-mode" aria-hidden="true">{mode === 'ascii' ? 'Back to split view' : 'Switch to ASCII'} <span>⇄</span></span>
     </button>
   );
 }
