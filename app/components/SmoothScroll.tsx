@@ -20,7 +20,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     }, (context) => {
       if (!context.conditions?.motion) return;
 
-      const lenis = new Lenis({ duration: 1.05, smoothWheel: true, anchors: true });
+      const lenis = new Lenis({
+        duration: 1.05,
+        smoothWheel: true,
+        anchors: context.conditions.desktop,
+      });
       const update = (time: number) => lenis.raf(time * 1000);
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(update);
