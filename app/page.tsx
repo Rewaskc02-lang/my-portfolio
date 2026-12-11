@@ -52,6 +52,16 @@ const projects = [
     evidence: ['Python', 'ChromaDB', 'Reranking', 'Evaluation'],
     href: 'https://github.com/Rewaskc02-lang/pdf-rag-project-3',
   },
+  {
+    index: 'F',
+    title: 'QuoteProof',
+    kind: 'Independent · Full stack procurement',
+    role: 'Supplier quote comparison',
+    description: 'Compare what two suppliers actually charge after pack sizes, minimum orders, shipping and tax. AI suggests item matches for buyer review, and the comparison preserves the quote rows behind each total.',
+    evidence: ['Next.js', 'TypeScript', 'Transformers.js', 'PostgreSQL'],
+    href: 'https://github.com/Rewaskc02-lang/quoteproof',
+    demo: 'https://quoteproof-eight.vercel.app',
+  },
 ];
 
 const contributions = [
@@ -106,7 +116,7 @@ export default function Home() {
           <div className="project-intro">
             <header className="section-header">
               <p className="project-terminal caption-1">~/rewas/work <span>—list</span></p>
-              <h2 className="heading-2">Five builds.<br />Five engineering decisions.</h2>
+              <h2 className="heading-2">Selected builds.<br />Engineering decisions.</h2>
               <p className="section-intro body-3">Each project is a case file: the problem, the boundary, and the evidence that the system works beyond a demo.</p>
               <div className="project-scroll-note caption-3"><span aria-hidden="true">↓</span> Scroll through the stack</div>
             </header>
@@ -124,7 +134,7 @@ export default function Home() {
                     {project.evidence.map((item) => <li className="caption-4" key={item}>{item}</li>)}
                   </ul>
                 </div>
-                <a className="project-link button-md" href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}>View repository</a>
+                <a className="project-link button-md" href={project.demo ?? project.href} target="_blank" rel="noreferrer" aria-label={project.demo ? `Open ${project.title} live demo` : `View ${project.title} on GitHub`}>{project.demo ? "Open live demo" : "View repository"}</a>
               </article>
             ))}
           </div>
