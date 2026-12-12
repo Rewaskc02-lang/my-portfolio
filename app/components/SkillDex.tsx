@@ -37,9 +37,9 @@ export function SkillDex() {
           className="skilldex-avatar"
           src="/rewas-skilldex-avatar-v2.png"
           alt="Pixel-art avatar of Rewas throwing a skill capture orb"
-          width={1280}
-          height={1280}
-          sizes="(max-width: 640px) 92vw, 50vw"
+          width={1216}
+          height={1293}
+          sizes="(max-width: 576px) 64vw, (max-width: 780px) 400px, 50vw"
         />
         <div className="skill-orbits" aria-label="Technical skills">
           {skills.map((skill, index) => (

@@ -182,15 +182,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--local-focus, va
   .project-index-grid { grid-template-columns: minmax(0, 1fr); }
   .project-index-grid .project, .project-index-grid .project:nth-child(even) { border-left: 0; padding: var(--space-lg) 0; }
   .contribution { gap: var(--space-xs); grid-template-columns: minmax(0, 1fr); }
+  .skilldex-stage { aspect-ratio: 1; min-height: 21rem; }
+  .skilldex-avatar { bottom: 4.75rem; height: calc(100% - 10rem); inset-inline-start: 2%; width: 70%; }
+  .skilldex-arc { height: 46%; inset: 24% auto auto 41%; width: 55%; }
+  .skill-orb-1 { inset-block-start: 25%; }
   .skill-orb-3 { inset-inline-end: 0; }
-  .skill-orb-4 { inset-inline-end: 31%; }
-  .skilldex-avatar { bottom: 0; height: 90%; width: 77%; }
+  .skill-orb-4 { inset-inline-end: 35%; }
   .orb-label { padding-inline: var(--space-2xs); }
+  .about-avatar { bottom: var(--space-xl); }
   .footer-links { column-gap: var(--space-sm); }
-}
-
-@media (max-width: 22rem) {
-  .skilldex-stage { aspect-ratio: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
