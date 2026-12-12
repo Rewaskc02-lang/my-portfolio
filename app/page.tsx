@@ -53,10 +53,10 @@ const projects = [
   },
   {
     id: 'quoteproof',
-    title: 'QuoteProof',
+    title: 'LandedDesk',
     kind: 'Full-stack procurement',
     role: 'Supplier quote comparison',
-    description: 'Compare what two suppliers actually charge after pack sizes, minimum orders, shipping and tax. AI suggests item matches for buyer review, and the comparison preserves the quote rows behind each total.',
+    description: 'Compare what suppliers charge after pack sizes, shipping, and tax. Confirm AI-suggested matches, test quantities against a budget, and export the packs to order.',
     evidence: ['Next.js', 'TypeScript', 'Transformers.js', 'PostgreSQL'],
     href: 'https://github.com/Rewaskc02-lang/quoteproof',
     demo: 'https://quoteproof-eight.vercel.app',
