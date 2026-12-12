@@ -52,14 +52,14 @@ const projects = [
     href: 'https://github.com/Rewaskc02-lang/pdf-rag-project-3',
   },
   {
-    id: 'quoteproof',
+    id: 'landeddesk',
     title: 'LandedDesk',
     kind: 'Full-stack procurement',
     role: 'Supplier quote comparison',
     description: 'Compare what suppliers charge after pack sizes, shipping, and tax. Confirm AI-suggested matches, test quantities against a budget, and export the packs to order.',
     evidence: ['Next.js', 'TypeScript', 'Transformers.js', 'PostgreSQL'],
-    href: 'https://github.com/Rewaskc02-lang/quoteproof',
-    demo: 'https://quoteproof-eight.vercel.app',
+    href: 'https://github.com/Rewaskc02-lang/LandedDesk',
+    demo: 'https://landeddesk.vercel.app',
   },
 ];
 
