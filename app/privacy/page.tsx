@@ -10,7 +10,7 @@ export default function PrivacyPage() {
       <h1 className="heading-1">Privacy</h1>
       <p className="body-3">This portfolio does not use advertising trackers, analytics cookies, or account sign ins. If you contact me by email, your message is handled by your email provider and mine.</p>
       <h2 className="heading-3">External links</h2>
-      <p className="body-3">Links to GitHub and LinkedIn open their services. Their own privacy policies apply once you leave this site.</p>
+      <p className="body-3">Links to live demos, GitHub and LinkedIn open external sites. Their own privacy policies apply once you leave this site.</p>
     </main>
   );
 }

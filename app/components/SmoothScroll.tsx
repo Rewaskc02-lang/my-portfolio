@@ -39,19 +39,22 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       });
 
       if (shouldUseScrollMotion({ reducedMotion: false, viewportWidth: window.innerWidth })) {
-        gsap.from('.flow-steps li', {
+        gsap.utils.toArray<HTMLElement>('.project-screen, .contribution, .about-photo').forEach((item) => {
+          gsap.from(item, { y: 24, duration: 0.75, ease: 'power3.out', clearProps: 'transform',
+            scrollTrigger: { trigger: item, start: 'top 92%', once: true } });
+        });
+        gsap.from('.relay li', {
           x: 20,
           duration: 0.65,
           stagger: 0.12,
           ease: 'power3.out',
-          scrollTrigger: { trigger: '.project-flow', start: 'top 78%', once: true },
+          scrollTrigger: { trigger: '.relay', start: 'top 78%', once: true },
         });
         gsap.timeline({ scrollTrigger: { trigger: '.skilldex-stage', start: 'top 72%', once: true } })
-          .from('.skilldex-avatar', { x: -20, duration: 0.55, ease: 'power3.out' })
+          .from('.skilldex-avatar', { x: -8, duration: 0.55, ease: 'power3.out', clearProps: 'transform' })
           .from('[data-skill-orb] .orb-shell', {
-            x: -40,
-            y: 28,
-            rotation: -25,
+            scale: 0.7,
+            rotation: -70,
             duration: 0.45,
             stagger: 0.055,
             ease: 'power3.out',

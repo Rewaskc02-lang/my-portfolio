@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 450" fill="none" stroke="#5175ee" stroke-width=".9">
+  <defs>
+    <path id="wave" d="M0 460 Q 170 500 365 270 T 710 185 T 970 -85"/>
+    <g id="series">
+      <use xlink:href="#wave"/>
+      <use xlink:href="#wave" y="12"/>
+      <use xlink:href="#wave" y="24"/>
+      <use xlink:href="#wave" y="36"/>
+      <use xlink:href="#wave" y="48"/>
+    </g>
+  </defs>
+  <use xlink:href="#series" y="-120"/>
+  <use xlink:href="#series" y="-60"/>
+  <use xlink:href="#series"/>
+  <use xlink:href="#series" y="60"/>
+  <use xlink:href="#series" y="120"/>
+  <use xlink:href="#series" y="180"/>
+  <use xlink:href="#series" y="240"/>
+  <use xlink:href="#series" y="300"/>
+  <use xlink:href="#series" y="360"/>
+  <use xlink:href="#series" y="420"/>
+</svg>
