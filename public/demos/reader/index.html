@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Window</title>
+<style>
+:root{--ink:#272219;--muted:#5a5246;--surface:#fffcf4;--wall:#f0ebdf;--line:#d7cbb3;--brown:#75401b;font:16px/1.55 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--wall);color:var(--ink)}main{max-width:63rem;margin:auto;padding:1.25rem}header{padding:1.5rem 0}h1{font:700 clamp(2.7rem,8vw,4.5rem)/1.06 Georgia,serif;margin:.25rem 0}h2{margin:0 0 .65rem;font-size:1.24rem}header p{margin:.4rem 0;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,1.48fr);gap:1rem;align-items:start}.panel{background:var(--surface);padding:1.25rem;border:1px solid var(--line);border-radius:.45rem}textarea{width:100%;min-height:12rem;border:1px solid #877b69;border-radius:.3rem;resize:vertical;padding:.7rem;color:inherit;background:white}button,textarea,input{font:inherit}label{font-weight:650}button{border:1px solid var(--brown);padding:.5rem .7rem;background:var(--brown);color:#fff;border-radius:.3rem;cursor:pointer}button.secondary{background:none;color:var(--brown)}button[disabled]{opacity:.55;cursor:default}.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}.setting{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding:.55rem 0}.reading{font-family:Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.65;margin:1rem 0;min-height:9rem}.reading[data-spaced="true"]{line-height:2.05;letter-spacing:.035em;word-spacing:.12em}.reading[data-focus="true"]{padding:1rem;background:#f1dec2;border-left:4px solid var(--brown)}#progress{color:var(--muted);font-size:.88rem}small{color:var(--muted)}:focus-visible{outline:3px solid #185984;outline-offset:3px}@media(max-width:43rem){.layout{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>Reading Window</h1><p>Read a long document one passage at a time. Pasted text stays in this tab.</p></header>
+<div class="layout">
+<section class="panel" aria-labelledby="source"><h2 id="source">Source text</h2>
+<form id="editor"><label for="text">Paste text</label><textarea id="text" maxlength="30000" required></textarea>
+<div class="controls"><button>Open in reader</button><button class="secondary" type="button" id="sample">Load example</button></div>
+</form><small>Paragraphs and sentence order are preserved. Long paragraphs may span multiple passages.</small></section>
+<section class="panel" aria-labelledby="title"><h2 id="title">Reader</h2>
+<div class="setting"><label for="size">Text size</label><input type="range" min="16" max="36" value="23" id="size"></div>
+<div class="setting"><label><input type="checkbox" id="spacing"> Extra spacing</label><label><input type="checkbox" id="focus"> Highlight passage</label></div>
+<p id="progress" role="status"></p><div id="reading" class="reading" tabindex="0" aria-label="Current passage"></div>
+<div class="controls"><button type="button" id="previous" class="secondary">Previous</button><button type="button" id="next">Next passage</button></div>
+</section>
+</div>
+</main>
+<script type="module">
+import { passages } from './reader.mjs';
+const by = id => document.getElementById(id);
+const sample = 'The community library opens at 9 am on weekdays. Readers can use the first-floor computers to fill in online forms or work on a project. A volunteer can explain how to use the printer.\n\nThe library also runs a quiet reading session every Wednesday afternoon. Bring something to read or choose a book from the shelves. The session is free and open to anyone.\n\nIf you want to borrow a book, ask at the front desk. The librarian can explain the membership form and help you find a book in your preferred language.';
+let pieces = [], index = 0;
+function render() {
+  by('progress').textContent = pieces.length ? `Passage ${index + 1} of ${pieces.length}` : 'Open a text to begin.';
+  by('reading').textContent = pieces[index] ?? '';
+  by('reading').style.fontSize = by('size').value + 'px';
+  by('reading').dataset.spaced = by('spacing').checked;
+  by('reading').dataset.focus = by('focus').checked;
+  by('previous').disabled = index === 0;
+  by('next').disabled = index + 1 >= pieces.length;
+}
+function start() { pieces = passages(by('text').value); index = 0; render(); if (pieces.length) by('reading').focus(); }
+by('editor').addEventListener('submit', event => { event.preventDefault(); start(); });
+by('sample').addEventListener('click', () => { by('text').value = sample; start(); });
+for (const id of ['size','spacing','focus']) by(id).addEventListener('input', render);
+function move(delta) { index += delta; render(); by('reading').focus(); }
+by('previous').addEventListener('click', () => move(-1));
+by('next').addEventListener('click', () => move(1));
+by('reading').addEventListener('keydown', event => {
+  const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (delta && index + delta >= 0 && index + delta < pieces.length) { event.preventDefault(); move(delta); }
+});
+render();
+</script>
+</html>

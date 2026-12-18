@@ -27,7 +27,7 @@ export default function Home() {
             <h1 className="hero-name">Rewas<br />Khatri<Signature /></h1>
             <p className="hero-lede">I build backends and AI tools that help people compare quotes, search documents and run coding agents securely.</p>
             <div className="hero-actions">
-              <a className="primary-button button-md" href="#work">View projects <span aria-hidden="true">↓</span></a>
+              <a className="primary-button button-md" href="#work">View 9 demos <span aria-hidden="true">↓</span></a>
               <a className="inline-link" href="/Rewas_Khatri_Resume.pdf" download>Download résumé</a>
             </div>
           </div>

@@ -14,8 +14,8 @@ export function ProjectScreen({ id, title, alt }: Props) {
     if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const frame = event.currentTarget;
     const rect = frame.getBoundingClientRect();
-    frame.style.setProperty('--yaw', ((event.clientX - rect.left) / rect.width - 0.5) * 10 + 'deg');
-    frame.style.setProperty('--pitch', (0.5 - (event.clientY - rect.top) / rect.height) * 10 + 'deg');
+    frame.style.setProperty('--yaw', ((event.clientX - rect.left) / rect.width - 0.5) * 19 + 'deg');
+    frame.style.setProperty('--pitch', (0.5 - (event.clientY - rect.top) / rect.height) * 19 + 'deg');
   }
 
   return (

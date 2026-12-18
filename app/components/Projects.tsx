@@ -1,3 +1,4 @@
+import { ProjectDeck } from './ProjectDeck';
 import { ProjectScreen } from './ProjectScreen';
 
 const demos = [
@@ -16,6 +17,20 @@ const demos = [
     alt: 'ReactQuest arcade showing the three practice rounds and player progress',
   },
   {
+    id: 'repair', title: 'Repair Desk', repo: 'repair-desk-agentic-web',
+    href: 'https://rewaskc02-lang.github.io/repair-desk-agentic-web/',
+    category: 'Campus services', stack: 'JavaScript · Agentic Web',
+    description: 'Find a campus repair session by tool and reserve a spot. The demo uses fictional bookings so you can explore the whole flow.',
+    alt: 'Repair sessions for clothing, small electronics and bikes',
+  },
+  {
+    id: 'margin', title: 'Connection Margin', repo: 'connection-margin-genhacks',
+    href: '/demos/margin/index.html',
+    category: 'Transit', stack: 'JavaScript · Timetable calculations',
+    description: 'Check whether a transfer still works after delays, walking time and boarding. Compare the minutes left against a backup departure.',
+    alt: 'A transfer with one minute to spare and a later departure available',
+  },
+  {
     id: 'kookhealth', title: 'KookHealth', repo: 'Kookhealth',
     href: 'https://cookhealth.onrender.com/',
     category: 'Food', stack: 'Node.js · Express',
@@ -29,6 +44,20 @@ const demos = [
     category: 'Lab planning', stack: 'JavaScript · CSV',
     description: 'Check how many lab groups can get a complete kit. Enter stock levels and export a list of exactly what to borrow.',
     alt: 'Kit Ledger calculating five complete kits and a shortage of three multimeters',
+  },
+  {
+    id: 'reader', title: 'Reading Window', repo: 'reading-window-code-for-humanity',
+    href: '/demos/reader/index.html',
+    category: 'Accessibility', stack: 'JavaScript · Keyboard navigation',
+    description: 'Read a long document one passage at a time. Adjust text size, spacing and highlighting without sending the text to a server.',
+    alt: 'A library notice split into three adjustable passages',
+  },
+  {
+    id: 'recall', title: 'Recall Loop', repo: 'recall-loop-ryze-hacks',
+    href: '/demos/recall/index.html',
+    category: 'Study tools', stack: 'JavaScript · Local storage',
+    description: 'Build a deck of flashcards and test yourself. Missed questions return in the same round, and your cards stay in this browser.',
+    alt: 'A practice deck with a revealed answer and two review choices',
   },
   {
     id: 'overlap', title: 'Overlap Desk', repo: 'overlap-desk-merry-shipmas',
@@ -73,6 +102,7 @@ export function Projects() {
           <h2 className="heading-2" id="work-title">Selected work</h2>
           <a className="inline-link" href={github + '?tab=repositories'} target="_blank" rel="noreferrer">All repositories <span aria-hidden="true">↗</span></a>
         </header>
+        <ProjectDeck slides={demos} />
         <div className="showcase">
           {demos.map((demo, index) => (
             <article className="project" key={demo.id} id={demo.id}>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection Margin</title>
+<style>
+:root{color-scheme:light;--ink:#162633;--muted:#465b65;--blue:#075d72;--line:#c6d8db;--paper:#f1f6f5;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}main{max-width:66rem;margin:auto;padding:2rem 1.3rem}header{padding:2rem 0 1.5rem}header p{color:var(--muted);margin:.5rem 0}.badge{font-size:.8rem;letter-spacing:.12em;font-weight:800;color:var(--blue)}h1{font-size:clamp(2.1rem,7vw,4rem);line-height:1;letter-spacing:-.05em;margin:.6rem 0}h2{margin:.1rem 0 .85rem;font-size:1.35rem}section{background:white;border:1px solid var(--line);padding:1.25rem;border-radius:.45rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}form{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}label{font-size:.92rem;font-weight:650}input,button{font:inherit}input{width:100%;margin:.25rem 0 0;padding:.48rem;border:1px solid #7c9299;border-radius:.3rem;background:white;color:inherit}button{align-self:end;justify-self:start;background:var(--blue);border:1px solid var(--blue);color:white;padding:.55rem .85rem;border-radius:.3rem;cursor:pointer;font-weight:650}small{grid-column:1/-1;color:var(--muted)}dl{display:grid;grid-template-columns:1fr auto;gap:.4rem .7rem;margin:.85rem 0}dd{font-weight:750;margin:0}.flag{padding:.65rem .85rem;background:#e0f1ee;border-left:4px solid var(--blue)}.flag[data-risk="true"]{background:#fff0d8;border-color:#8b4a08}ol{padding-left:1.3rem}li{margin:.4rem 0}:focus-visible{outline:3px solid #a84a04;outline-offset:3px}@media(max-width:44rem){.grid{grid-template-columns:1fr}header{padding-top:.65rem}}
+</style>
+<main>
+<header><span class="badge">TRIP PLANNING</span><h1>Connection Margin</h1><p>Allow for delays, walking, and boarding before choosing a transfer.</p></header>
+<div class="grid">
+<section aria-labelledby="transfer"><h2 id="transfer">Transfer details</h2>
+<form id="trip">
+<label>Scheduled arrival<input name="arrival" type="time" value="18:10" required></label>
+<label>Scheduled departure<input name="departure" type="time" value="18:26" required></label>
+<label>Expected arrival delay (min)<input name="delay" type="number" min="0" max="180" value="5" required></label>
+<label>Walking time (min)<input name="walk" type="number" min="0" max="180" value="7" required></label>
+<label>Boarding buffer (min)<input name="buffer" type="number" min="0" max="180" value="3" required></label>
+<label>Next departure (optional)<input name="fallback" type="time" value="18:45"></label>
+<label><input name="overnight" type="checkbox" style="width:auto"> Scheduled departure is next day</label>
+<label><input name="fallbackDay" type="checkbox" style="width:auto"> Next departure is next day</label>
+<button>Check connection</button><small>Use timetable times. This planner doesn’t retrieve live service data.</small>
+</form>
+</section>
+<section aria-labelledby="analysis"><h2 id="analysis">Connection analysis</h2><p class="flag" id="verdict" role="status"></p><dl id="metrics"></dl><h2>What to do</h2><ol id="steps"></ol></section>
+</div>
+</main>
+<script type="module">
+import { analyze } from './planner.mjs';
+const form = document.querySelector('#trip');
+const verdict = document.querySelector('#verdict');
+const metrics = document.querySelector('#metrics');
+const steps = document.querySelector('#steps');
+function node(name, text) { const e = document.createElement(name); e.textContent = text; return e; }
+function display() {
+  const fields = new FormData(form);
+  const result = analyze(Object.fromEntries(fields));
+  if (result.error) {
+    verdict.textContent = result.error;
+    verdict.dataset.risk = 'true';
+    metrics.replaceChildren(); steps.replaceChildren();
+    return;
+  }
+  verdict.dataset.risk = String(result.margin < 5);
+  verdict.textContent = result.margin < 0 ? 'This transfer needs a later departure.'
+    : result.margin < 5 ? 'This transfer has very little spare time.' : 'This transfer fits the time you allowed.';
+  metrics.replaceChildren(...[
+    ['Scheduled connection', result.scheduled],
+    ['Delay, walk and boarding', result.required],
+    ['Time left over', result.margin],
+    ...(result.backupMargin === null ? [] : [['Next departure margin', result.backupMargin]])
+  ].flatMap(([label, amount]) => [node('dt', label), node('dd', amount + ' min')]));
+  const options = [];
+  if (result.margin < 0) options.push('Choose a later departure or shorten the transfer only if the route is confirmed.');
+  if (result.backupMargin !== null && result.backupMargin >= 0) options.push('The next departure fits these estimates.');
+  options.push('Check actual service and boarding times before departure.');
+  steps.replaceChildren(...options.map(text => node('li', text)));
+}
+form.addEventListener('submit', event => { event.preventDefault(); display(); });
+display();
+</script>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall Loop</title>
+<style>
+:root{--ink:#242336;--muted:#554e69;--accent:#48316b;--line:#d6cde2;--paper:#f5f1f8;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}main{max-width:62rem;margin:auto;padding:1.4rem}header{padding:1.6rem 0}h1{font-size:clamp(2.4rem,7vw,4rem);margin:0;line-height:1;letter-spacing:-.06em}h2{margin:0 0 .75rem;font-size:1.25rem}header p,small{color:var(--muted)}.panels{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;align-items:start}.panel{padding:1.15rem;background:white;border:1px solid var(--line);border-radius:.5rem}textarea,input,button{font:inherit}textarea,input{display:block;width:100%;padding:.55rem;border:1px solid #8c809b;border-radius:.28rem;margin:.3rem 0 .65rem}textarea{resize:vertical}label{font-weight:650}button{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:.52rem .7rem;border-radius:.28rem;cursor:pointer}button.plain{background:white;color:var(--accent)}button:disabled{opacity:.5;cursor:default}.row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0}.answer,.question{padding:.7rem .9rem;border-left:4px solid var(--accent);background:#f6f1fa;overflow-wrap:anywhere;white-space:pre-wrap}.question{font-size:1.2rem;font-weight:650}.state{color:var(--muted)}:focus-visible{outline:3px solid #9c4b13;outline-offset:3px}@media(max-width:42rem){.panels{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>Recall Loop</h1><p>Try to answer before you look. Cards you miss come back in the same session.</p></header>
+<div class="panels">
+<section class="panel"><h2>Practice deck</h2>
+<form id="deck"><label for="question-edit">Question</label><textarea id="question-edit" rows="2" maxlength="300" required></textarea>
+<label for="answer-edit">Answer</label><textarea id="answer-edit" rows="2" maxlength="600" required></textarea>
+<div class="row"><button>Add card</button><button type="button" class="plain" id="example">Load sample cards</button></div></form>
+<p id="deck-count"></p><button id="start" type="button">Start a practice round</button></section>
+<section class="panel"><h2>Practice</h2>
+<p id="progress" class="state" role="status"></p><div id="question" class="question" tabindex="-1" hidden></div>
+<div id="answer" class="answer" tabindex="-1" hidden></div>
+<div class="row"><button type="button" id="reveal" hidden>Reveal answer</button>
+<button type="button" class="plain" id="again" hidden>Try again later</button>
+<button type="button" id="known" hidden>Got it</button></div>
+</section>
+</div>
+</main>
+<script type="module">
+import { begin, advance } from './practice.mjs';
+const by = id => document.getElementById(id);
+const samples = [
+  { question: 'What does the “key” in a key-value store identify?', answer: 'It identifies the value you want to retrieve or replace.' },
+  { question: 'What is the mean of 3, 6, and 9?', answer: '6. Add the numbers and divide by the count.' },
+  { question: 'What is one difference between a variable and a constant?', answer: 'A variable can be reassigned. A constant cannot be reassigned.' }
+];
+let deck = [], session, revealed = false;
+try { deck = JSON.parse(localStorage.getItem('recall-loop-deck') || '[]'); if (!Array.isArray(deck)) deck = []; } catch { deck = []; }
+function save() { try { localStorage.setItem('recall-loop-deck', JSON.stringify(deck)); } catch {} render(); }
+function render() {
+  by('deck-count').textContent = deck.length + (deck.length === 1 ? ' card' : ' cards');
+  by('start').disabled = !deck.length;
+  const active = session?.queue[0];
+  by('progress').textContent = active ? `${session.mastered} understood · ${session.queue.length} remaining` : session ? `Round complete. You understood ${session.mastered} cards after ${session.retries} ${session.retries === 1 ? 'retry' : 'retries'}.` : 'Start a practice round to see your first question.';
+  for (const id of ['question','reveal','answer','again','known']) by(id).hidden = !active || (id === 'reveal' ? revealed : id !== 'question' && !revealed);
+  by('question').textContent = active?.question ?? '';
+  by('answer').textContent = active?.answer ?? '';
+}
+by('deck').addEventListener('submit', event => {
+  event.preventDefault();
+  const question = by('question-edit').value.trim(), answer = by('answer-edit').value.trim();
+  if (!question || !answer) return;
+  deck.push({ question, answer }); event.target.reset(); save(); by('question-edit').focus();
+});
+by('example').addEventListener('click', () => { for (const card of samples) if (!deck.some(item => item.question === card.question)) deck.push(card); save(); });
+by('start').addEventListener('click', () => { session = begin(deck); revealed = false; render(); by('question').focus(); });
+by('reveal').addEventListener('click', () => { revealed = true; render(); by('answer').focus(); });
+function grade(known) { session = advance(session, known); revealed = false; render(); (session.queue.length ? by('question') : by('start')).focus(); }
+by('again').addEventListener('click', () => grade(false));
+by('known').addEventListener('click', () => grade(true));
+render();
+</script>
+</html>

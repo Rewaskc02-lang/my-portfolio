@@ -38,6 +38,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         scrollTrigger: { start: 0, end: 'max', scrub: true },
       });
 
+      gsap.from('.deck-track', {
+        rotationX: 26, y: 38, scale: .8, duration: 1.15, ease: 'power3.out',
+        clearProps: 'transform', scrollTrigger: { trigger: '.deck', start: 'top 90%', once: true },
+      });
+
       if (shouldUseScrollMotion({ reducedMotion: false, viewportWidth: window.innerWidth })) {
         gsap.utils.toArray<HTMLElement>('.project-screen, .contribution, .about-photo').forEach((item) => {
           gsap.from(item, { y: 24, duration: 0.75, ease: 'power3.out', clearProps: 'transform',
